@@ -816,8 +816,9 @@ const COST_LEDGER = [
 
   // Program Delivery & Tools
   { item: 'MYBOSS Delivery Estimate (42 Billable)', category: 'Program Tools', entity: 'Combined', amount: 12600.00, note: '42 activated participants @ $300/ea' },
-  { item: 'CESIM Simulations (16 Seats)', category: 'Program Tools', entity: 'Combined', amount: 0.00, note: '6 Spring + 10 Fall seats (Rate TBD)' },
-  { item: 'DISC Assessments (15 Users)', category: 'Program Tools', entity: 'Combined', amount: 0.00, note: '5 Spring + 10 Fall users (Rate TBD)' }
+  { item: 'CESIM Simulations (16 Seats)', category: 'Program Tools', entity: 'Combined', amount: 1280.00, note: '6 Spring + 10 Fall seats @ $80.00/seat' },
+  { item: 'DISC Assessments (15 Reports)', category: 'Program Tools', entity: 'Combined', amount: 360.00, note: '5 Spring + 10 Fall reports @ $24.00/report' },
+  { item: 'Adam Riggs-Zeigen (Internal / Non-Invoiced)', category: 'Facilitators', entity: 'FFCP', amount: 0.00, note: '~28 hrs Passport Premium 1:1 + SME & Pitch MC' }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -855,7 +856,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (countEl) countEl.textContent = `Showing ${filtered.length} line items`;
 
     tbody.innerHTML = filtered.map(r => {
-      const displayAmt = (r.amount === 0 && r.note.includes('Rate TBD')) ? '[Rate TBD]' : formatMoney(r.amount);
+      const displayAmt = (r.amount === 0 && r.note.includes('Non-Invoiced')) ? '.00 (Internal)' : formatMoney(r.amount);
       return `
         <tr>
           <td>
@@ -922,3 +923,4 @@ document.addEventListener('DOMContentLoaded', () => {
   if (entSelect) entSelect.addEventListener('change', renderCostSection);
   renderCostSection();
 });
+
