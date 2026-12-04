@@ -1,72 +1,101 @@
 ﻿/* ============================================================================
-   EASY EDIT ZONE: PASTE YOUR REAL 2026 PASSPORT ON-DEMAND NUMBERS HERE LATER
+   VERIFIED PASSPORT ON-DEMAND DATA (CLEANED: EXCLUDES INTERNAL/TEST ACCOUNTS)
    ============================================================================ */
 
-// 1. MONTHLY OVERVIEW DATA (Jan through Dec 2026)
-const MONTHLY_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const MONTHLY_LOGINS = [140, 215, 290, 410, 485, 360, 440, 495, 620, 710, 780, 640]; // [INSERT MONTHLY LOGINS]
-const MONTHLY_JOINS  = [28,  42,  55,  78,  84,  52,  74,  81,  112, 125, 134, 95];  // [INSERT MONTHLY NEW JOINS]
-
-// 2. DAILY LOGIN SPIKES DATA (Key 2026 Activation Dates and Peak Days)
-const DAILY_LABELS = [
-  'Jan 15', 'Feb 12 (Zebra)', 'Mar 10 (CORE)', 'Apr 13 (FastPath)',
-  'May 04 (MyBoss)', 'May 27 (Spring Pitch)', 'Jun 18', 'Jul 16 (Zebra Fall)',
-  'Aug 12 (BUILD)', 'Sep 28 (FastPath Fall)', 'Oct 14', 'Nov 20 (Fall Pitch)', 'Dec 08'
-];
-const DAILY_LOGINS = [42, 98, 115, 168, 142, 195, 88, 154, 136, 224, 179, 248, 120]; // [INSERT DAILY LOGINS]
-const DAILY_JOINS  = [8,  22, 26,  41,  34,  29,  14, 38,  31,  52,  35,  44,  19];  // [INSERT DAILY NEW JOINS]
-
-// 3. CLICKABLE COHORT ACTIVATION MILESTONES
-const COHORT_MILESTONES = [
-  {
-    id: 'zebra-winter',
-    label: 'Feb 12: Zebra Leadership',
-    monthIndex: 1,
-    dailyIndex: 1,
-    title: 'Zebra Leadership Winter Launch (Feb 12)',
-    detail: 'Cohort onboarding triggered a sharp surge in leadership module logins.'
+const PULSE_DATA = {
+  '2026': {
+    title: '2026 Passport On-Demand Activity Pulse',
+    monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    monthlyJoins:  [9, 62, 203, 1147, 610, 125, 122, 33, 568, 452, 90, 13],
+    monthlyLogins: [5, 22, 75,  635,  479, 188, 57,  211, 529, 530, 222, 24],
+    dailyLabels: [
+      'Jan 15', 'Feb 12 (Zebra)', 'Mar 19', 'Apr 09', 'Apr 12', 'Apr 14 (Peak)',
+      'May 14', 'May 30', 'Jun 15', 'Jul 16 (Zebra)', 'Sep 05', 'Sep 14 (Surge)', 'Oct 15', 'Nov 20'
+    ],
+    dailyJoins:  [2, 14, 43, 58, 100, 572, 86, 88, 18, 24, 67, 136, 41, 12],
+    dailyLogins: [1, 8,  15, 29, 34,  40,  31, 38, 22, 19, 28, 35,  33, 25],
+    milestones: [
+      {
+        id: 'y26-mar',
+        label: 'Mar 19: Spring Wave (43)',
+        monthIndex: 2,
+        dailyIndex: 2,
+        title: 'Spring Grant Outreach Wave (Mar 19, 2026)',
+        detail: '203 founders joined in March as spring grant applications and diagnostics opened.'
+      },
+      {
+        id: 'y26-apr14',
+        label: 'Apr 14: Peak Surge (572)',
+        monthIndex: 3,
+        dailyIndex: 5,
+        title: 'Single-Day Record: 572 New Founders (Apr 14, 2026)',
+        detail: '1,147 founders joined in April alongside Spring FastPath launch and partner batch onboarding.'
+      },
+      {
+        id: 'y26-may',
+        label: 'May 14–30: Sustained Wave (610)',
+        monthIndex: 4,
+        dailyIndex: 7,
+        title: 'May Momentum: 610 New Founders',
+        detail: 'Back-to-back onboarding spikes on May 14 (86 joins) and May 30 (88 joins).'
+      },
+      {
+        id: 'y26-sep14',
+        label: 'Sep 14: Fall Surge (136)',
+        monthIndex: 8,
+        dailyIndex: 11,
+        title: 'Fall Cohort and Alumni Surge (Sep 14, 2026)',
+        detail: '568 new founders joined in September ahead of Fall FastPath (Sep 28).'
+      },
+      {
+        id: 'y26-oct',
+        label: 'Oct: Peak Active Logins (530)',
+        monthIndex: 9,
+        dailyIndex: 12,
+        title: 'Autumn Curriculum Peak (Oct 2026)',
+        detail: '452 new joins and 530 active users progressing through self-paced modules.'
+      }
+    ]
   },
-  {
-    id: 'core-launch',
-    label: 'Mar 10: CORE Cohort',
-    monthIndex: 2,
-    dailyIndex: 2,
-    title: 'County of San Diego CORE Activation (Mar 10)',
-    detail: 'New San Diego founders activated digital playbooks and financial diagnostics.'
-  },
-  {
-    id: 'fastpath-spring',
-    label: 'Apr 13: Spring FastPath',
-    monthIndex: 3,
-    dailyIndex: 3,
-    title: 'Spring FastPath Cohort Launch (Apr 13)',
-    detail: '18-session executive accelerator kicked off alongside CESIM business simulations.'
-  },
-  {
-    id: 'myboss-launch',
-    label: 'May 04: MyBoss Launch',
-    monthIndex: 4,
-    dailyIndex: 4,
-    title: 'MyBoss Cohort Activation (May 04)',
-    detail: 'Early-stage founders joined Passport On-Demand foundational tracks.'
-  },
-  {
-    id: 'build-launch',
-    label: 'Aug 12: BUILD Cohort',
-    monthIndex: 7,
-    dailyIndex: 8,
-    title: 'County of San Diego BUILD Activation (Aug 12)',
-    detail: 'Growth-stage cohort activated operations and capital readiness modules.'
-  },
-  {
-    id: 'fastpath-fall',
-    label: 'Sep 28: Fall FastPath',
-    monthIndex: 8,
-    dailyIndex: 9,
-    title: 'Fall FastPath Cohort Launch (Sep 28)',
-    detail: 'Highest annual platform login spike ahead of the Nov 19–20 San Diego Pitch Event.'
+  '2025': {
+    title: '2025 Passport On-Demand Activity Pulse (Baseline)',
+    monthlyLabels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    monthlyJoins:  [26, 13, 107, 373, 142, 357, 4, 19, 100, 150, 24, 3],
+    monthlyLogins: [9,  12, 30,  245, 101, 81,  19, 8,  40,  114, 21, 4],
+    dailyLabels: [
+      'Jan 02', 'Mar 15', 'Apr 09', 'Apr 14', 'Apr 15 (Spring)',
+      'May 02', 'May 20', 'Jun 11', 'Jun 12 (Peak)', 'Sep 15', 'Oct 07 (Fall)', 'Nov 21'
+    ],
+    dailyJoins:  [10, 19, 20, 63, 158, 26, 38, 82, 250, 22, 54, 21],
+    dailyLogins: [4,  9,  14, 41, 96,  18, 24, 21, 48,  12, 39, 14],
+    milestones: [
+      {
+        id: 'y25-apr15',
+        label: 'Apr 15: Spring Spike (158)',
+        monthIndex: 3,
+        dailyIndex: 4,
+        title: '2025 Spring Onboarding Wave (Apr 15, 2025)',
+        detail: '373 founders joined in April 2025, anchored by 158 joins on April 15.'
+      },
+      {
+        id: 'y25-jun12',
+        label: 'Jun 12: 2025 Peak (250)',
+        monthIndex: 5,
+        dailyIndex: 8,
+        title: '2025 Single-Day Peak: 250 Founders (Jun 12, 2025)',
+        detail: '357 total joins in June 2025 during mid-year program expansion.'
+      },
+      {
+        id: 'y25-oct07',
+        label: 'Oct 07: Fall Wave (54)',
+        monthIndex: 9,
+        dailyIndex: 10,
+        title: '2025 Fall Cohort Onboarding (Oct 7, 2025)',
+        detail: '150 new founders joined in October 2025 (surpassed 3x in Oct 2026 with 452 joins).'
+      }
+    ]
   }
-];
+};
 
 /* ============================================================================
    BUILT-IN US CITY / STATE COORDINATES (WORKS 100% OFFLINE ON GITHUB PAGES)
@@ -150,7 +179,6 @@ document.addEventListener('DOMContentLoaded', () => {
   prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
   nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
 
-  // Capture Up/Down arrows globally so clicking the map or chart never breaks Zoom presenting
   window.addEventListener('keydown', (e) => {
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
@@ -181,14 +209,16 @@ document.addEventListener('DOMContentLoaded', () => {
   updateIndicator();
 
   /* ==========================================================================
-     B. SECTION 8: 2026 ACTIVITY PULSE CHART (CHART.JS)
+     B. SECTION 8: 2025 VS 2026 ACTIVITY PULSE CHART (CHART.JS)
      ========================================================================== */
+  let pulseYear = '2026';
   let pulseView = 'monthly';
   let activeMilestoneId = null;
   let pulseChart = null;
 
   const calloutEl = document.getElementById('milestoneCallout');
   const pillsContainer = document.getElementById('milestonePills');
+  const pulseSectionTitle = document.getElementById('pulseSectionTitle');
 
   function highlightMilestone(m) {
     activeMilestoneId = m.id;
@@ -199,33 +229,41 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pulseChart) pulseChart.update();
   }
 
-  COHORT_MILESTONES.forEach((m) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'm-pill';
-    btn.dataset.mid = m.id;
-    btn.textContent = m.label;
-    btn.addEventListener('click', () => highlightMilestone(m));
-    pillsContainer.appendChild(btn);
-  });
+  function rebuildMilestonePills() {
+    const dataset = PULSE_DATA[pulseYear];
+    pillsContainer.innerHTML = '';
+    calloutEl.textContent = 'Click any gold milestone dot or pill below to inspect onboarding spikes';
+    dataset.milestones.forEach((m) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'm-pill';
+      btn.dataset.mid = m.id;
+      btn.textContent = m.label;
+      btn.addEventListener('click', () => highlightMilestone(m));
+      pillsContainer.appendChild(btn);
+    });
+  }
 
   function renderPulseChart() {
     const ctx = document.getElementById('activityPulseChart');
     if (!ctx || typeof Chart === 'undefined') return;
 
+    const dataset = PULSE_DATA[pulseYear];
+    if (pulseSectionTitle) pulseSectionTitle.textContent = dataset.title;
+
     const isMonthly = pulseView === 'monthly';
-    const labels = isMonthly ? MONTHLY_LABELS : DAILY_LABELS;
-    const logins = isMonthly ? MONTHLY_LOGINS : DAILY_LOGINS;
-    const joins  = isMonthly ? MONTHLY_JOINS  : DAILY_JOINS;
+    const labels = isMonthly ? dataset.monthlyLabels : dataset.dailyLabels;
+    const joins  = isMonthly ? dataset.monthlyJoins  : dataset.dailyJoins;
+    const logins = isMonthly ? dataset.monthlyLogins : dataset.dailyLogins;
 
     const pointRadii = labels.map((_, idx) => {
-      const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
-      if (!hit) return 3;
-      return hit.id === activeMilestoneId ? 10 : 7;
+      const hit = dataset.milestones.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+      if (!hit) return 3.5;
+      return hit.id === activeMilestoneId ? 10 : 7.5;
     });
 
     const pointColors = labels.map((_, idx) => {
-      const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+      const hit = dataset.milestones.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
       return hit ? '#F5A623' : '#082B64';
     });
 
@@ -237,10 +275,10 @@ document.addEventListener('DOMContentLoaded', () => {
         labels,
         datasets: [
           {
-            label: 'Passport On-Demand Logins',
-            data: logins,
+            label: 'New Founders Joined',
+            data: joins,
             borderColor: '#082B64',
-            backgroundColor: 'rgba(8, 43, 100, 0.08)',
+            backgroundColor: 'rgba(8, 43, 100, 0.09)',
             borderWidth: 3,
             fill: true,
             tension: 0.35,
@@ -251,8 +289,8 @@ document.addEventListener('DOMContentLoaded', () => {
             pointBorderWidth: 2
           },
           {
-            label: 'New Founder Joins',
-            data: joins,
+            label: 'Active Users (Most Recent Login)',
+            data: logins,
             borderColor: '#00A896',
             backgroundColor: 'rgba(0, 168, 150, 0.12)',
             borderWidth: 2.5,
@@ -270,7 +308,7 @@ document.addEventListener('DOMContentLoaded', () => {
         onClick: (_, elements) => {
           if (!elements || !elements.length) return;
           const idx = elements[0].index;
-          const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+          const hit = dataset.milestones.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
           if (hit) highlightMilestone(hit);
         },
         plugins: {
@@ -298,6 +336,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  document.querySelectorAll('[data-pulse-year]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-pulse-year]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pulseYear = btn.dataset.pulseYear;
+      activeMilestoneId = null;
+      rebuildMilestonePills();
+      renderPulseChart();
+    });
+  });
+
   document.querySelectorAll('[data-pulse-view]').forEach((btn) => {
     btn.addEventListener('click', () => {
       document.querySelectorAll('[data-pulse-view]').forEach(b => b.classList.remove('active'));
@@ -307,10 +356,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  rebuildMilestonePills();
   renderPulseChart();
 
   /* ==========================================================================
-     C. SECTION 9: NATIONAL PARTICIPANT MAP (LEAFLET + PAPAPARSE)
+     C. SECTION 9: NATIONAL PARTICIPANT MAP (LEAFLET + PAPAPARSE + CARTO KEY)
      ========================================================================== */
   let allParticipants = [];
   let mapDisplayMode = 'pins';
@@ -490,4 +540,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-
