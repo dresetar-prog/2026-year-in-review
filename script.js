@@ -371,16 +371,58 @@ document.addEventListener('DOMContentLoaded', () => {
   let mapDisplayMode = 'pins';
   let currentProgramFilter = 'ALL';
   let dirProgramFilter = 'ALL';
+  let dirStatusFilter = 'ALL';
   let dirSearchQuery = '';
   let leafletMap = null;
   let markersLayer = null;
 
+  // Helper to support both spaced Excel headers and underscored CSV headers seamlessly
+  function getField(row, keys) {
+    for (const k of keys) {
+      if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') {
+        return String(row[k]).trim();
+      }
+    }
+    return '';
+  }
+
+  function normalizeParticipant(raw) {
+    return {
+      Company:         getField(raw, ['Company']),
+      Name:            getField(raw, ['Name', 'Full_Name', 'Full Name']),
+      Email:           getField(raw, ['Email']),
+      Program:         getField(raw, ['Program']),
+      Coach:           getField(raw, ['Coach']),
+      Cohort:          getField(raw, ['Cohort']),
+      Current_Status:  getField(raw, ['Current_Status', 'Current Status', 'Status']),
+      Qtr_Started:     getField(raw, ['Qtr_Started', 'Qtr Started']),
+      Start_Date:      getField(raw, ['Start_Date', 'Activated (Start) Date', 'Activated Date', 'Start Date']),
+      Completed_Date:  getField(raw, ['Completed_Date', 'Completed Date', 'Completion Date']),
+      Dropped_Date:    getField(raw, ['Dropped_Date', 'Dropped Date']),
+      Grant_Received:  getField(raw, ['Grant_Received', 'Grant Received']),
+      Events_Attended: getField(raw, ['Events_Attended', 'Events Attended']),
+      City:            getField(raw, ['City']),
+      State:           getField(raw, ['State']),
+      Revenue:         getField(raw, ['Revenue']),
+      Logo_File:       getField(raw, ['Logo_File', 'Logo File']),
+      Notes:           getField(raw, ['Notes']),
+      Latitude:        getField(raw, ['Latitude']),
+      Longitude:       getField(raw, ['Longitude'])
+    };
+  }
+
   const fallbackCsvData = [
     {
       Company: '[INSERT COMPANY 1]',
-      Full_Name: '[INSERT FULL NAME]',
+      Name: '[INSERT NAME]',
       Program: 'FastPath',
-      Start_Date: '[INSERT START DATE]',
+      Coach: '[INSERT COACH]',
+      Cohort: 'Fall 2026',
+      Current_Status: 'Completed',
+      Qtr_Started: 'Q3 2026',
+      Start_Date: '2026-09-28',
+      Completed_Date: '2026-11-20',
+      Dropped_Date: '',
       Grant_Received: '[INSERT GRANT OR NONE]',
       Events_Attended: 'FastPath Pitch',
       City: 'San Diego',
@@ -390,9 +432,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       Company: '[INSERT COMPANY 2]',
-      Full_Name: '[INSERT FULL NAME]',
+      Name: '[INSERT NAME]',
       Program: 'Zebra Leadership',
-      Start_Date: '[INSERT START DATE]',
+      Coach: '[INSERT COACH]',
+      Cohort: 'Fall 2026',
+      Current_Status: 'Completed',
+      Qtr_Started: 'Q3 2026',
+      Start_Date: '2026-07-16',
+      Completed_Date: '2026-10-08',
+      Dropped_Date: '',
       Grant_Received: '[INSERT GRANT OR NONE]',
       Events_Attended: 'CAE',
       City: 'Chicago',
@@ -402,9 +450,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       Company: '[INSERT COMPANY 3]',
-      Full_Name: '[INSERT FULL NAME]',
+      Name: '[INSERT NAME]',
       Program: 'MYBOSS',
-      Start_Date: '[INSERT START DATE]',
+      Coach: '[INSERT COACH]',
+      Cohort: 'Spring 2026',
+      Current_Status: 'Active',
+      Qtr_Started: 'Q2 2026',
+      Start_Date: '2026-05-04',
+      Completed_Date: '',
+      Dropped_Date: '',
       Grant_Received: '[INSERT GRANT OR NONE]',
       Events_Attended: 'RISE',
       City: 'Dallas',
@@ -414,9 +468,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       Company: '[INSERT COMPANY 4]',
-      Full_Name: '[INSERT FULL NAME]',
-      Program: 'Passport Community',
-      Start_Date: '[INSERT START DATE]',
+      Name: '[INSERT NAME]',
+      Program: 'Passport Premium',
+      Coach: '[INSERT COACH]',
+      Cohort: 'Q3 Track',
+      Current_Status: 'Completed',
+      Qtr_Started: 'Q3 2026',
+      Start_Date: '2026-07-01',
+      Completed_Date: '2026-09-30',
+      Dropped_Date: '',
       Grant_Received: '[INSERT GRANT OR NONE]',
       Events_Attended: '[INSERT EVENTS]',
       City: 'New York',
@@ -426,9 +486,15 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     {
       Company: '[INSERT COMPANY 5]',
-      Full_Name: '[INSERT FULL NAME]',
+      Name: '[INSERT NAME]',
       Program: 'CORE',
-      Start_Date: '[INSERT START DATE]',
+      Coach: '[INSERT COACH]',
+      Cohort: 'Cohort 1',
+      Current_Status: 'Dropped',
+      Qtr_Started: 'Q1 2026',
+      Start_Date: '2026-02-10',
+      Completed_Date: '',
+      Dropped_Date: '2026-03-18',
       Grant_Received: '[INSERT GRANT OR NONE]',
       Events_Attended: '[INSERT EVENTS]',
       City: 'San Diego',
@@ -444,47 +510,77 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!grid) return;
 
     const filtered = allParticipants.filter(row => {
-      const progMatch = dirProgramFilter === 'ALL' || (row.Program || '').trim().toLowerCase() === dirProgramFilter.toLowerCase();
+      const progMatch = dirProgramFilter === 'ALL' || row.Program.toLowerCase() === dirProgramFilter.toLowerCase();
       if (!progMatch) return false;
+
+      const statusMatch = dirStatusFilter === 'ALL' || row.Current_Status.toLowerCase() === dirStatusFilter.toLowerCase();
+      if (!statusMatch) return false;
+
       if (!dirSearchQuery) return true;
-      const hay = `${row.Company || ''} ${row.Full_Name || ''} ${row.Program || ''} ${row.Events_Attended || ''} ${row.Grant_Received || ''} ${row.City || ''} ${row.State || ''}`.toLowerCase();
+      const hay = `${row.Company} ${row.Name} ${row.Program} ${row.Coach} ${row.Cohort} ${row.Current_Status} ${row.Qtr_Started} ${row.Events_Attended} ${row.Grant_Received} ${row.City} ${row.State}`.toLowerCase();
       return hay.includes(dirSearchQuery);
     });
 
     grid.innerHTML = filtered.map(row => {
-      const logoFile = (row.Logo_File || '').trim();
-      const logoSrc = logoFile ? (logoFile.startsWith('http') ? logoFile : `assets/logos/${logoFile}`) : '';
+      const logoSrc = row.Logo_File ? (row.Logo_File.startsWith('http') ? row.Logo_File : `assets/logos/${row.Logo_File}`) : '';
       const logoHtml = logoSrc
         ? `<img src="${logoSrc}" alt="${row.Company || 'Company'} Logo" onerror="this.style.display='none'; this.parentElement.textContent='LOGO SLOT';" />`
         : `LOGO SLOT`;
 
-      const grantVal = (row.Grant_Received || '').trim();
-      const eventsVal = (row.Events_Attended || '').trim();
+      const statusLower = row.Current_Status.toLowerCase();
+      const statusClass = statusLower.includes('comp') ? 'status-completed' : (statusLower.includes('drop') ? 'status-dropped' : 'status-active');
+
+      const cohortLine = [row.Cohort, row.Qtr_Started, row.Coach ? `Coach: ${row.Coach}` : ''].filter(Boolean).join(' • ');
 
       return `
         <article class="dir-card">
           <div class="dir-card-top">
             <div class="dir-logo-box">${logoHtml}</div>
-            <span class="dir-prog-badge">${row.Program || '[INSERT PROGRAM]'}</span>
+            <div class="dir-badges-row">
+              ${row.Current_Status ? `<span class="dir-status-badge ${statusClass}">${row.Current_Status}</span>` : ''}
+              <span class="dir-prog-badge">${row.Program || '[INSERT PROGRAM]'}</span>
+            </div>
           </div>
           <div>
             <div class="dir-company">${row.Company || '[INSERT COMPANY]'}</div>
-            <div class="dir-founder">${row.Full_Name || '[INSERT FULL NAME]'} &bull; ${row.City || '[City]'}, ${row.State || '[ST]'}</div>
+            <div class="dir-founder">${row.Name || '[INSERT NAME]'} &bull; ${row.City || '[City]'}, ${row.State || '[ST]'}</div>
+            ${cohortLine ? `<div class="dir-subline">${cohortLine}</div>` : ''}
           </div>
           <div class="dir-meta-grid">
             <div class="dir-meta-item">
-              <span>Start Date</span>
+              <span>Activated (Start)</span>
               <strong>${row.Start_Date || '[INSERT DATE]'}</strong>
             </div>
+            ${row.Completed_Date ? `
+              <div class="dir-meta-item completed-item">
+                <span>Completed Date</span>
+                <strong>${row.Completed_Date}</strong>
+              </div>
+            ` : (row.Dropped_Date ? `
+              <div class="dir-meta-item dropped-item">
+                <span>Dropped Date</span>
+                <strong>${row.Dropped_Date}</strong>
+              </div>
+            ` : `
+              <div class="dir-meta-item">
+                <span>Completion Date</span>
+                <strong>In Progress</strong>
+              </div>
+            `)}
             <div class="dir-meta-item">
               <span>Annual Revenue</span>
               <strong>${row.Revenue || '[INSERT REVENUE]'}</strong>
             </div>
+            <div class="dir-meta-item">
+              <span>Grant Received</span>
+              <strong>${row.Grant_Received || 'None'}</strong>
+            </div>
           </div>
-          <div class="dir-tags">
-            ${grantVal ? `<span class="dir-tag grant-tag">Grant: ${grantVal}</span>` : ''}
-            ${eventsVal ? `<span class="dir-tag">Events: ${eventsVal}</span>` : ''}
-          </div>
+          ${row.Events_Attended ? `
+            <div class="dir-tags">
+              <span class="dir-tag">Events: ${row.Events_Attended}</span>
+            </div>
+          ` : ''}
         </article>
       `;
     }).join('');
@@ -537,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const filtered = allParticipants.filter(row => {
       if (currentProgramFilter === 'ALL') return true;
-      return (row.Program || '').trim().toLowerCase() === currentProgramFilter.toLowerCase();
+      return row.Program.toLowerCase() === currentProgramFilter.toLowerCase();
     });
 
     const pinIcon = L.divIcon({
@@ -569,11 +665,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const marker = L.marker(coords, { icon: pinIcon });
       marker.bindPopup(`
-        <div style="font-family: 'Montserrat', sans-serif; min-width: 185px;">
+        <div style="font-family: 'Montserrat', sans-serif; min-width: 190px;">
           <strong style="font-family: 'Poppins', sans-serif; color: #082B64; font-size: 13px; display: block;">${row.Company || 'Founder Company'}</strong>
-          <span style="color: #10182F; font-size: 12px; font-weight: 600;">${row.Full_Name || ''}</span><br/>
+          <span style="color: #10182F; font-size: 12px; font-weight: 600;">${row.Name || ''}</span><br/>
           <span style="color: #4A5872; font-size: 11.5px;">${row.City || ''}, ${row.State || ''}</span><br/>
           <span style="display: inline-block; margin-top: 5px; background: #F5A623; color: #082B64; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px;">${row.Program || 'Program'}</span>
+          ${row.Current_Status ? `<span style="display: inline-block; margin-top: 5px; margin-left: 4px; background: #E6ECF5; color: #082B64; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px;">${row.Current_Status}</span>` : ''}
         </div>
       `);
       markersLayer.addLayer(marker);
@@ -586,7 +683,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function loadParticipantCsv() {
     const statusNote = document.getElementById('mapStatusNote');
     if (typeof Papa === 'undefined') {
-      allParticipants = fallbackCsvData;
+      allParticipants = fallbackCsvData.map(normalizeParticipant);
       statusNote.textContent = 'Showing sample locations';
       renderDirectory();
       renderMapMarkers();
@@ -599,17 +696,17 @@ document.addEventListener('DOMContentLoaded', () => {
       skipEmptyLines: true,
       complete: (results) => {
         if (results.data && results.data.length > 0) {
-          allParticipants = results.data;
+          allParticipants = results.data.map(normalizeParticipant);
           statusNote.textContent = 'Synced with data/participants.csv';
         } else {
-          allParticipants = fallbackCsvData;
+          allParticipants = fallbackCsvData.map(normalizeParticipant);
           statusNote.textContent = 'Showing sample locations';
         }
         renderDirectory();
         renderMapMarkers();
       },
       error: () => {
-        allParticipants = fallbackCsvData;
+        allParticipants = fallbackCsvData.map(normalizeParticipant);
         statusNote.textContent = 'Showing built-in sample preview (upload to GitHub Pages to read CSV)';
         renderDirectory();
         renderMapMarkers();
@@ -629,6 +726,14 @@ document.addEventListener('DOMContentLoaded', () => {
   if (dirProgramEl) {
     dirProgramEl.addEventListener('change', (e) => {
       dirProgramFilter = e.target.value;
+      renderDirectory();
+    });
+  }
+
+  const dirStatusEl = document.getElementById('directoryStatusFilter');
+  if (dirStatusEl) {
+    dirStatusEl.addEventListener('change', (e) => {
+      dirStatusFilter = e.target.value;
       renderDirectory();
     });
   }
@@ -678,4 +783,3 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
-

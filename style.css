@@ -1204,3 +1204,56 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
   color: var(--ink-soft);
   font-weight: 600;
 }
+
+/* =========================================
+   PARTICIPANT STATUS PILLS & LIFECYCLE DATES
+   ========================================= */
+.dir-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.dir-status-badge {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  background: #E6ECF5;
+  color: #082B64;
+}
+
+.dir-status-badge.status-completed {
+  background: rgba(0, 168, 150, 0.16);
+  color: #007A6D;
+}
+
+.dir-status-badge.status-active {
+  background: rgba(8, 43, 100, 0.12);
+  color: #082B64;
+}
+
+.dir-status-badge.status-dropped {
+  background: rgba(185, 28, 28, 0.12);
+  color: #991B1B;
+}
+
+.dir-subline {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-top: 0.15rem;
+}
+
+.dir-meta-item.completed-item strong {
+  color: #007A6D;
+}
+
+.dir-meta-item.dropped-item strong {
+  color: #991B1B;
+}
