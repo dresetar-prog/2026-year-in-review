@@ -1355,3 +1355,90 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
   padding-top: 1.25rem;
   border-top: 1px dashed var(--border);
 }
+
+/* =========================================
+   FIX DRAWER HIDDEN STATE & SPEAKER SLOTS
+   ========================================= */
+.hidden,
+.drawer-panel.hidden,
+.calendar-board.hidden {
+  display: none !important;
+}
+
+.speaker-spotlight {
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.speaker-avatar-slot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #F5A623;
+  background: var(--slate);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #082B64;
+  flex-shrink: 0;
+}
+
+.speaker-avatar-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.speaker-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.speaker-tag {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.66rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #007A6D;
+}
+
+.speaker-info strong {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #082B64;
+  display: block;
+}
+
+.speaker-logo-slot {
+  height: 36px;
+  min-width: 68px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  border: 1px dashed var(--border);
+  background: var(--slate);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+  flex-shrink: 0;
+}
+
+.speaker-logo-slot img {
+  max-height: 28px;
+  max-width: 84px;
+  object-fit: contain;
+}
