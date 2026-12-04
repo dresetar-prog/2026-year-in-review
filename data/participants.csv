@@ -1,6 +1,229 @@
 ﻿Company,Name,Email,Program,Coach,Cohort,Current_Status,Qtr_Started,Start_Date,Completed_Date,Dropped_Date,Grant_Received,Events_Attended,City,State,Revenue,Logo_File,Notes
-[INSERT COMPANY 1],[INSERT NAME],founder1@example.com,FastPath,[INSERT COACH],Fall 2026,Completed,Q3 2026,2026-09-28,2026-11-20,,[INSERT GRANT OR NONE],FastPath Pitch,San Diego,CA,[INSERT REVENUE],company-1.png,[INSERT NOTES]
-[INSERT COMPANY 2],[INSERT NAME],founder2@example.com,Zebra Leadership,[INSERT COACH],Fall 2026,Completed,Q3 2026,2026-07-16,2026-10-08,,[INSERT GRANT OR NONE],CAE,Chicago,IL,[INSERT REVENUE],company-2.png,[INSERT NOTES]
-[INSERT COMPANY 3],[INSERT NAME],founder3@example.com,MYBOSS,[INSERT COACH],Spring 2026,Active,Q2 2026,2026-05-04,,,[INSERT GRANT OR NONE],RISE,Dallas,TX,[INSERT REVENUE],company-3.png,[INSERT NOTES]
-[INSERT COMPANY 4],[INSERT NAME],founder4@example.com,Passport Premium,[INSERT COACH],Q3 Track,Completed,Q3 2026,2026-07-01,2026-09-30,,[INSERT GRANT OR NONE],[INSERT EVENTS],New York,NY,[INSERT REVENUE],company-4.png,[INSERT NOTES]
-[INSERT COMPANY 5],[INSERT NAME],founder5@example.com,CORE,[INSERT COACH],Cohort 1,Dropped,Q1 2026,2026-02-10,,2026-03-18,[INSERT GRANT OR NONE],[INSERT EVENTS],San Diego,CA,[INSERT REVENUE],company-5.png,[INSERT NOTES]
+One Stop Beauty Salon Inc.,Bibi Hernandez,info@onestopbeautyschool.com,Passport Community,,Bootcamp,Completed,Q2 2026,8/4/2026,12/1/2026,,,RISE,,,,,2026 Chicago RISE pitch participant
+Young 60 Plus Club,Brittney Jetter,brittneyjeter@young60plusclub.com,Passport Community,,,Completed,Q2 2026,5/19/2026,10/1/2026,,,,,,,,Invoice payment made 2/20/26
+Got Cha Covered - Kissimmee,Brian Campbell,briancampbell@gotchacovered.com,Passport Community,,,Completed,Q4 2025,11/18/2025,5/18/2026,,,,,,,,Only needs to attend two sessions in January
+JHOG Design & Development,Sandra Choi,Sandra@JHOGdevelopment.com,Passport Community,,Masterclass,Active,,8/4/2026,,,,,,,,,Paid participant - Sales masterclass
+Jewel Enterprises LLC,Justice Cody,justice.cody@jewelenterprises.co,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,Premium
+Unity One East Inc,Walter Lindsey,walter@unityoneeast.com,Passport Community,,,Dropped,Q1 2026,1/6/2026,,1/16/2026,,,,,,,Start in Jan; Requested to drop on 1/16/26
+SurgeAi LLC,Andrew Shoemaker,info@surgeai.net,Passport Community,,,Completed,Q4 2025,12/2/2025,6/2/2026,,,,,,,,Started in December 2025
+KPO Group LLC,Karriem Kanston,kkanston@kpogroupllc.com,Passport Community,,,Completed,Q4 2025,12/2/2025,6/2/2026,,,,,,,,Started in December 2025
+"KRe8 Spaces, LLC",Christian  Boyd,cboyd@kre8spaces.com,Passport Community,,,Completed,Q4 2025,12/2/2025,6/2/2026,,,,,,,,Started in December 2025; Added to Feb 3rd session due to absence in Dec 2025
+Brevian Energy,Rod  Matthews,rmatthews@brevianenergy.com,Passport Community,,,Completed,Q4 2025,12/2/2025,6/2/2026,,,,,,,,Started in December 2025; Added to Feb 3rd session due to absence in Dec 2025
+Lansdell Recycling Inc,Tom Lansdell,tom@fillthebins.com,Passport Community,,,Completed,Q4 2025,11/4/2025,5/4/2026,,,,,,,,Started in November 2025; Added to Jan 2026 sessions due to multiple absences in 2025
+i3 Strategy Partners,Pending,Pending,Expansion Advisory (EA),Kim Davis King,,Active,,TBD,,,,,,,,,
+BioData Sage,Allissa  Dillman,adillman@biodatasage.com,Passport Community,,,Completed,Q2 2026,5/26/2026,11/1/2026,,,,,,,,
+Amanda Brown Livewell LLC,Amanda Brown,amanda@ablivewell.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+Lucky Cat Inc DBA CopyCat,Amanda Shaffi,amanda@copycatink.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+Abovo,Andrew Young,andrew@teamabovo.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+ELIMS,Belinda Lau,belinda@elims.co,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+Cielo Up LLc (DBA Batteries Plus),Brian Branstetter,brian.branstetter@batteriesplus.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+Life Startup Essentials,Courtney Newell,courtney@lifestartupessentials.com,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+McClennon Group,Jonathan McClennon,info@mcclennongroup.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+"SouthernBelle Room, LLC",Jamilla Curtis,jamillacurtis@southernbelleroom.com,Passport Community,,,Completed,Q1 2026,1/6/26,2026-07-06,,,,,,,,
+The Grady Firm,Jennifer Grady,jgrady@gradyfirm.com,Passport Community,,,Completed,Q1 2026,1/1/2026,7/1/2026,,,,,,,,
+"Home Business Tax Saving, Inc.",Sandra Lynch,lynch.sandrak@gmail.com,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+RTR HR and Staffing Services,Mary Lastrapes,m.lastrapes@rtrconsults.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+"Mobileweld, Inc",Mallory Fore,mobileweldinc@gmail.com,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+City Food Tours,Matt Schillizzi,operations@cityfoodtours.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+Zavikon LLC,Rebecca Beam,rebecca@zavikon.net,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+"Standard of Excellence Education & Training Center, LLC",Roslanda Anderson,roslanda@seetctraining.com,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+Compass Pediatrics,Scott Huitlink,scott.huitink@compasspeds.com,Passport Community,,,Completed,Q1 2026,1/6/2026,7/6/2026,,,,,,,,
+Lily and Momo,Sharon Miller,sharon@lilyandmomo.com,Passport Community,,,Completed,Q2 2026,5/19/2026,11/1/2026,,,,,,,,
+STEM Handmade Soap,Steve Meka,steve@stemsoaps.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+A Move to Remember,Trix Kirkpatrick,trix@amovetoremember.com,Passport Community,,,Active,Q3 2026,8/4/2026,,,,,,,,,
+NVLX Labs,Laverne Amara,verne@nvlxlabs.com/ vernyotelia@gmail.com,Passport Community,,,Completed,Q1 2026,1/13/2026,7/13/2026,,,,,,,,
+Infina Health,Arshaq Miraj,ameraj@infinahealth.com,Passport Premium,Kim Davis King,,Completed,,9/1/2026,11/30/2026,,,,,,,,
+be the change HR,LeiLani  Quiray,leilani@bethechangehr.com,Passport Premium,Mark Kleinschmidt,,Completed,Q3 2026,7/15/2026,10/13/2026,,,,,,,,
+Speeko,Nico Aguilar,nico@speeko.co,Passport Premium,Adam Riggs-Zeigen,,Completed,Q2 2026,6/29/2026,9/27/2026,,,,,,,,
+"Supply Logistics & Procurement Services, LLC",Stephen  Phillips,sphillips@slprocurement.com,Passport Premium,Brandon Shamim,,Completed,Q3 2026,7/28/2026,10/26/2026,,,,,,,,
+Revitgods,Uchenna Okere,uokere@revitgods.com,Passport Premium,Mark Kleinschmidt,,Completed,Q3 2026,7/21/2026,10/19/2026,,,,,,,,
+Canine Sports Dog Training LTD,Emily Stoddard,emily@mycaninesports.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+Biens CC iNC,Geraldine Keogh,geraldine.keogh@bienscc.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+Environmental Consulting Services,Jessica Acosta,jacosta@ecscompliance.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+"The Grady Firm, P.C.",Jennifer Grady,jgrady@gradyfirm.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+The Adaptive Athlete,Linda Weidner,linda@theadaptiveathlete.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+NIKI SAINT PIERRE AND COMPANY INC.,Niki Saint Pierre,nstpierre@nspandco.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+Entrepreneurs Academy,Philip Fairweather,philip@entrepreneursacademy.net,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+Southland Care Coordination Partners,Tatyana Green,tatyana@edenicmanagement.com,Zebra Leadership,,Fall 2025,Active,,9/11/2025,,,,,,,,,
+Andrews Artistry,,,MYBOSS,,,Completed,,6/30/2026,,,,,,,,,Tier: MyBoss Basic
+Annie Admin Virtual Assistant,Erica Davis,erica@annieadmin.com,MYBOSS,,,Completed,,2/24/2026,,,,,,,,,Tier: MyBoss Basic
+Automation Workz,Ida Michelle,ida@autoworkz.org,MYBOSS,,,Completed,,4/7/2026,,,,,,,,,Tier: MyBoss Basic
+"Chiavaris, Inc.",Andrzej Szczepaniak,andy@chiavaris.com,MYBOSS,,,Completed,,4/7/2026,,,,,,,,,Tier: MyBoss Basic
+Cosmos Technologies Inc.,Frederick Douglas,frederickdouglas@cosmostechnologiesinc.com,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+Flowers By Alexis,,,MYBOSS,,,Completed,,2/24/2026,,,,,,,,,Tier: MyBoss Basic
+"HR E-Z, Inc.",Tracy Jackson,Tracy@hrezinc.com,MYBOSS,,,Completed,,4/7/2026,,,,,,,,,Tier: MyBoss Basic
+InfoDyne Solutions,Anupama Devanand,devaanu@gmail.com,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+"JHOG Design & Development, Inc.",Sandra  Choi,sandra@jhogdevelopment.com,MYBOSS,,,Completed,,1/15/2026,,,,,,,,,Tier: MyBoss Basic
+"Jewel Enterprises, LLC",Justice Cody,justice.cody@jewelenterprises.co,MYBOSS,,,Completed,,2/24/2026,,,,,,,,,Tier: MyBoss Basic
+"Johnson Security Bureau, Inc.",Jessica Johnson,jessica.johnson@johnsonsecuritybureau.com,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+KAD Engineering PLLC,Lien Dastgir,lien.dastgir@kadengineeringgroup.com,MYBOSS,,,Completed,,2/24/2026,,,,,,,,,Tier: MyBoss Basic
+Marley Nonami Incorporated,Bethanie Nonami,bethanie@marleynonami.com,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+Nature's Syrup Hair and Skin Care,Da'Vonna Pittman,devonna@naturessyrup.com,MYBOSS,,,Completed,,1/15/2026,,,,,,,,,Tier: MyBoss Basic
+Precis Screening,Michelle Foye,michelle@precisscreening.com,MYBOSS,,,Completed,,4/7/2026,,,,,,,,,Tier: MyBoss Basic
+Robert Lee and Associates,Angela Cain,angelacain@robertleeassoc.com,MYBOSS,,,Completed,,5/19/2026,,,,,,,,,Tier: MyBoss Basic
+Slice Wireless Solutions,"Jo-Anne ""Josie"" Dressendofer",joanne@slicewifi.com,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+The Male Mogul Initiative Inc.,Walter Mendenhall,walterm@malemogulinitiative.org,MYBOSS,,,Completed,,4/21/2026,,,,,,,,,Tier: MyBoss Basic
+Tighties,Krystal Gillis,krystal@gotighties.com,MYBOSS,,,Completed,,5/19/2026,,,,,,,,,Tier: MyBoss Basic
+Vamonos Vans,Ben  Pryzby,hello@vamonosvans.com,MYBOSS,,,Completed,,1/15/2026,,,,,,,,,Tier: MyBoss Basic
+Yacht Management Services,Nicolle DeRosa,nd@yachtmgtservices.com,MYBOSS,,,Completed,,1/15/2026,,,,,,,,,Tier: MyBoss Basic
+Logistical Furniture Services,Clark Cromer,clark.cromer@gmail.com,MYBOSS,,,Completed,,5/27/2026,,,,,,,,,Tier: MyBoss with Accounting
+Urban Surf 4 Kids,Craig Jenkins,craig@us4k.org,MYBOSS,,,Completed,,5/1/2026,,,,,,,,,Tier: MyBoss with Accounting
+"Valdes Language Services, LLC",Laura Valdes,hello@vlanguageservices.com,MYBOSS,,,Completed,,4/9/2026,,,,,,,,,Tier: MyBoss with Accounting
+"The J. Simmons, LLC",Joseph Simmons/Anna Rude,j@thejsimmons.com,MYBOSS,,,Completed,,5/22/2026,,,,,,,,,Tier: MyBoss with Accounting
+Urban Sage Acupuncture + Wellness,Jillian Imilkowski,jimilkowski@gmail.com,MYBOSS,,,Completed,,6/30/2026,,,,,,,,,Tier: MyBoss with Accounting
+San Diego Bird Alliance,Travis Kemnitz,tkemnitz@sandiegobirdalliance.org,MYBOSS,,,Completed,,4/15/2026,,,,,,,,,Tier: MyBoss with Accounting
+"Johnson Security Bureau, Inc.",Jessica Johnson,jessica.johnson@johnsonsecuritybureau.com,FastPath,Brandon Shamim,Spring 2026,Dropped,,,,5/29/2026,,,,,,,Spring 2026 Cohort
+The Male Mogul Initiative Inc.,Walter Mendenhall,walterm@malemogulinitiative.org,FastPath,Kim Davis King,Spring 2026,Dropped,Q2 2026,4/20/2026,,5/29/2026,,,,,,,Spring 2026 Cohort
+Hosthub,Alex Caravitis,alex@hosthub.com,Passport Community,,,Dropped,,,,,,,,,,,
+Growing Boundlessly,Amari Jackson,amari@growingboundlessly.com,Passport Community,,,Dropped,,,,,,,,,,,
+Black Dymond Consulting,Amber Primus,amber@blackdymondconsulting.com,Passport Community,,,Dropped,,,,,,,,,,,
+Better in Home Care,Amy Sanchez,amy@betterinhomecare.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Essayons Engineering Services, LLC",Andy Whaley,andy@essayonsengineers.com,Passport Community,,,Dropped,,,,,,,,,,,
+Robert Lee and Associates,Angela Cain,angelacain@robertleeassoc.com,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+Unlimited property buyers LLC,Antwon Courts,antwoncourts@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Baber Co,Jimmy Baber,baberco2000@yahoo.com,Passport Community,,,Dropped,,,,,,,,,,,
+Vett First,Bevin Studstill,bevin.studstill@vettfirst.com,Passport Community,,,Dropped,Q1 2026,,,7/1/2026,,,,,,,
+Boba Works,Stacy Wu,bobaworksllc@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Impact 4 Change, PLLC",Catherine Mukes,catherine@impact4change.org,Passport Community,,,Dropped,,,,,,,,,,,
+"Inspiring Hope Counseling Services, LLC",Chaute Thompson,chaute@inspirehopehealthhealing.com,Passport Community,,,Dropped,,,,,,,,,,,
+Cheapskate Travels,Latasha Wolfchild,cheapskatetravels1@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Athletic Arts Academy NJ LLC,IyaSokoya Karade,coach_iya@athleticartsacademynj.com,Passport Community,,,Dropped,,,,,,,,,,,
+Digital Factory,Kevin Brown,contact@dgtl-factory.com,Passport Community,,,Dropped,,,,,,,,,,,
+HBCU Legacy Fashion,Cheylaina Fultz,contact@hbculegacyfashion.com,Passport Community,,,Dropped,,,,,,,,,,,
+"CardiacFITT, LLC",Crystal Dobson,crystal@cardiacfitt.com,Passport Community,,,Dropped,,,,,,,,,,,
+Klarinet Solutions,Daniel Amaro,damaro@klarinetsolutions.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Right of Way Acquisitions, Inc.",Digna Gomez,dgomez@rowacq.com,Passport Community,,,Dropped,,,,,,,,,,,
+CM Simple Janitorial LLC,Dori Mullins,dori.m@cmsimple4u.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Center for Psychological Health-TX, PLLC",Cindy King,dr.king@ctrpsyhealth.com,Passport Community,,,Dropped,,,,,,,,,,,
+Out Couch Psychoanalytic Psychotherapy,Cadyn Cathers,drcadyn@outcouch.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Speaking At Her Best, LLC",Elisabeth Gould,elisabeth@speakingatherbest.com,Passport Community,,,Dropped,,,,,,,,,,,
+ELS Dynamic Consulting LLC,Edward Spann,espann@elsdynamic.com,Passport Community,,,Dropped,,,,,,,,,,,
+Mauritian boutique,Fatou Marega,fatou.marega2@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Gorgeous Dragon Designs,Kristy O'Hagan,gorgeousdrag0nscrafts@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Hair DuJour,Antoinette Morris,hairstylist215@yahoo.com,Passport Community,,,Dropped,,,,,,,,,,,
+TORCH Warriorwear,Haley McClain Hill,haley@torchwarriorwear.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Avena Naturopathic Center for Well-being, LLC",Jody Krukowski,info@avenallc.com,Passport Community,,,Dropped,,,,,,,,,,,
+ChirosConnect Pro,Dr. Kelli Bombei-Winarski,info@chirosconnect.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Elizabeth L. Carter, Esq., LLLC",Elizabeth Carter,info@elcesq.com,Passport Community,,,Dropped,,,,,,,,,,,
+Fueled & Fed Nutrition,Alisha Temples,info@fueledfednutrition.com,Passport Community,,,Dropped,,,,,,,,,,,
+Healthy Life Physical Therapy,Ani Isajanyan,info@healthylife-therapy.com,Passport Community,,,Dropped,,,,,,,,,,,
+Latinx Parenting LLC,Leslie Priscilla Hillenbrand,info@latinxparenting.org,Passport Community,,,Dropped,,,,,,,,,,,
+New Begin Logistics,KIRSCHLAN BLANCHARD,info@newbeginlogistics.com,Passport Community,,,Dropped,,,,,,,,,,,
+Black San Diego,Sheri Jones,info@ourblacksd.com,Passport Community,,,Dropped,,,,,,,,,,,
+Dessco International Companny Inc DBA Safari Pride Coffee & MyOjaa,Samuel Ngwa,info@safaripridecoffee.com,Passport Community,,,Dropped,,,,,,,,,,,
+VJ Enterprises LLC dba Sweet Potato Delights,Velonda Anderson,info@sweetpotatodelights.com,Passport Community,,,Dropped,,,,,,,,,,,
+"TNR Accounting & Management Consulting, LLC",Nanette Ray,info@tnraccounting.com,Passport Community,,,Dropped,,,,,,,,,,,
+General Commercial Solutions,Janie Maldonado,janie@gcshtx.com,Passport Community,,,Dropped,Q1 2026,,,8/1/2026,,,,,,,
+Esther & Judale Senior Care Services,Janel Pulliam,jcadillac2006@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+"Citrus Aesthetics Management, LLC",Jessica Cvetic,jessica@citrusaesthetics.com,Passport Community,,,Dropped,,,,,,,,,,,
+McHale Design Inc,Joe Campos,joe.campos@mchaledesign.com,Passport Community,,,Dropped,,,,,,,,,,,
+Revenue Igniter,Joe Farach,joe@revenue-igniter.com,Passport Community,,,Dropped,,,,,,,,,,,
+Dosso Beauty,Kadidja Dosso,kadidja@dossobeauty.com,Passport Community,,,Dropped,,,,,,,,,,,
+"AllNations Security Services Agency, Inc.",Nana Agyeman,keithagyeman@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Tighties,Krystal Gillis,krystal@gotighties.com,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+"Hands On Technology Education, LLC",Dr. Korey Sewell,ksewell@hands-on-mobile.com,Passport Community,,,Dropped,,,,,,,,,,,
+Chicago Asian Network,Lakhi Siap,lakhi@chicagoasiannetwork.com,Passport Community,,,Dropped,,,,,,,,,,,
+Ja'Dazzle Dollz Beauty LLC dba Purpose Bound,Tasha Brooks,laysard@yahoo.com,Passport Community,,,Dropped,,,,,,,,,,,
+Engage Forward LLC,Lisa Rawcliffe,lisa@engage-forward.com,Passport Community,,,Dropped,,,,,,,,,,,
+evolve yoga and beyond,Lisa Werny,lisawerny@yahoo.com,Passport Community,,,Dropped,,,,,,,,,,,
+Steel Point Solutions,Likia Hawkins,lthawkins@steelpoint-llc.com,Passport Community,,,Dropped,,,,,,,,,,,
+Ready Properties Inc,Lucas Alvarado,lucas@readypropertiesinc.com,Passport Community,,,Dropped,,,,,,,,,,,
+Be Still Analytics,Maggi Beaulah,maggib@bestillanalytics.com,Passport Community,,,Dropped,,,,,,,,,,,
+The Strength Shoppe,Melinda Hughes,melindahug@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Mod Punch Designs,Nathalie armand-bradley,nathalie@modpunch.com,Passport Community,,,Dropped,,,,,,,,,,,
+"NICHOLA'S LIGHTING DESIGN, LLC",Nichola Duhaney,nichola@nicholalighting.com,Passport Community,,,Dropped,,,,,,,,,,,
+Kids Care Finder,Olivia Rutman,olivia@kidscarefinder.com,Passport Community,,,Dropped,,,,,,,,,,,
+She Brews Business,Olivia Roach,oliviafromtroy@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Opolis,Sara Reid,opoliscooperative@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Spheros Corp,Kathryn Outlaw,outlaw@spheros.io,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+Personal Home Care Agency,Tiffani Brown,phcahomecare@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Reve Jewelry & Accessories LLC,Teasea Bennett,revejewellery2006@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+The Gordon Group Financial Services Inc,Rosaline Gordon,rgordon@theggfs.com,Passport Community,,,Dropped,,,,,,,,,,,
+Cryo-Contour of Germantown,Cayley Lawhon,rmlawhon1@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Powers Law Group PC,Ruby Powers,ruby@rubypowerslaw.com,Passport Community,,,Dropped,,,,,,,,,,,
+DASH Safety Solutions,Sabrina Allen,sabrina.allen@dashsafetysolutions.com,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+"Savoca Enterprises,Inc.",Sharon Savoca Mahin,sharon@savocaenterprises.com,Passport Community,,,Dropped,,,,,,,,,,,
+Connectinc Financial LLC,Sherman Ware,sherman@connectincfinancial.com,Passport Community,,,Dropped,Q2 2026,,,10/1/2026,,,,,,,
+The Zen Bin,Sierra Carter,sierra@thezenbin.co,Passport Community,,,Dropped,,,,,,,,,,,
+Si Se Puede productions,Jennica Carmona,sisepuedeproductionsllc@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Small Format,Eli Kauffman,smallformatpvd@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Resilience of Hope,Tammy Morgan,tammy@resilienceofhope.com,Passport Community,,,Dropped,,,,,,,,,,,
+Parenting With A Purpose LLC,Tekia Thomas,tekia@planningandparenting.com,Passport Community,,,Dropped,,,,,,,,,,,
+The 424 Group LLC,Anwar Shahbaz-Lopez,the424group@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+The Healing Bras,Troy Sutton,thehealingbras@gmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+the phoenix house incorporated,Danielle Buckson,thephoenixhouse@daniellejhall.com,Passport Community,,,Dropped,,,,,,,,,,,
+The Silk Tent,Linda Watson,thesilktent@hotmail.com,Passport Community,,,Dropped,,,,,,,,,,,
+Refaire,Vivien Zhang,vivien@refaire.ai,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+La Tia Jenny,Jenny Ruiz Mejia,yruiz4853@gmail.com,Passport Community,,,Dropped,Q2 2026,,,11/1/2026,,,,,,,
+Quick Response Firearms,Daniel Corsini,daniel@qrfguns.com,Zebra Leadership,Emily Marasco,Spring 2026,Dropped,Q1 2026,2/12/2026,,4/23/2026,,,,,,,
+Sofia Health,Riley Rees,riley@sofiahealth.com,Zebra Leadership,Jenny DuFresne,Spring 2026,Dropped,Q1 2026,2/12/2026,,4/23/2026,,,,,,,
+Uncharted Territory Solutions,William Hill,willh@utllcnetwork.com,Zebra Leadership,Emily Marasco,Spring 2026,Dropped,Q1 2026,2/12/2026,,4/23/2026,,,,,,,
+Accio Ads LLC dba Veterans Logsitics Group,Eric Vasquez,eric.vasquez@vetslg.com,Passport Community,,,Enrolled / Awaiting Start,,,,,,,,,,,
+Grapefruit Health,Eric Alvarez,eric@grapefruit.health,Passport Community,,,Enrolled / Awaiting Start,Q3 2026,,,,,,,,,,
+Bravo Productions,Greg Jenkins,greg@bravoevents-online.com,Passport Community,,,Enrolled / Awaiting Start,Q3 2026,,,,,,,,,,
+Fonville Cleaning Solutions dba Mobile Eco Steam,Stewart Fonville III,info@mobileecosteam.com,Passport Community,,,Enrolled / Awaiting Start,,,,,,,,,,,
+Heads In The Sky,Kevin Prince,kevin@headsinthesky.com,Passport Community,,,Enrolled / Awaiting Start,Q3 2026,,,,,,,,,,
+Nonbinary Software DBA Nonbinary Coding,Shiloh Lawrence,shiloh@nonbinary.software,Passport Community,,,Enrolled / Awaiting Start,Q3 2026,,,,,,,,,,
+Level Up Digital Agency,Tom Canterino,tom@levelupdigitalagency.com,Passport Community,,,Enrolled / Awaiting Start,Q3 2026,,,,,,,,,,
+AJL Projects Services Inc.,John Laditan,johnl@ajlprojectsinc.us,FastPath,Brandon Shamim,Cohort 1,Completed,Q3 2025,9/15/2025,10/30/2025,,,,,,,,Cohort 1
+Marley Nonami Incorporated,Bethanie Nonami,bethanie@marleynonami.com,FastPath,Kim Davis King,Spring 2026,Completed,Q2 2026,4/20/2026,5/29/2026,,,FastPath Pitch,,,,,Spring 2026 Cohort
+InfoDyne Solutions,Anupama Devanand,devaanu@gmail.com,FastPath,Brandon Shamim,Spring 2026,Completed,Q2 2026,4/20/2026,5/29/2026,,,FastPath Pitch,,,,,Spring 2026 Cohort
+Cosmos Technologies Inc.,Frederick Douglas,frederickdouglas@cosmostechnologiesinc.com,FastPath,Brandon Shamim,Spring 2026,Completed,Q2 2026,4/20/2026,5/29/2026,,,FastPath Pitch,,,,,Spring 2026 Cohort
+Slice Wireless Solutions,"Jo-Anne ""Josie"" Dressendofer",joanne@slicewifi.com,FastPath,Kim Davis King,Spring 2026,Completed,Q2 2026,4/20/2026,5/29/2026,,,FastPath Pitch,,,,,Spring 2026 Cohort
+Spheros (Kitty Fund),Kathryn Outlaw,,Kitty Fund Mentor,Jenny DuFresne,,Completed,Q2 2026,5/29/2026,7/28/2026,,,,,,,,
+"Chiavaris, Inc.",Andrzej Szczepaniak,andy@chiavaris.com,Passport Premium,Mark Kleinschmidt,,Completed,Q2 2026,4/27/2026,7/26/2026,,,,,,,,
+Annie Admin Virtual Assistant,Erica Davis,erica@annieadmin.com,Passport Premium,Jenny DuFresne,,Completed,,2/13/2026,5/14/2026,,,,,,,,
+Flowers By Alexes,Alexes Haggins,flowersbyalexes@gmail.com,Passport Premium,Kim Davis King,,Completed,Q1 2026,1/5/2026,4/5/2026,,,,,,,,
+Vamonos Vans,Ben  Pryzby,hello@vamonosvans.com,Passport Premium,Adam Riggs-Zeigen,,Completed,Q4 2025,12/12/2025,4/10/2026,,,,,,,,
+Automation Workz,Ida Michelle,ida@autoworkz.org,Passport Premium,Kim Davis King,,Completed,Q2 2026,4/15/2026,7/14/2026,,,,,,,,
+"Jewel Enterprises, LLC",Justice Cody,justice.cody@jewelenterprises.co,Passport Premium,Brandon Shamim,,Completed,Q1 2026,1/12/2026,4/12/2026,,,,,,,,
+KAD Engineering PLLC,Lien Dastgir,lien.dastgir@kadengineeringgroup.com,Passport Premium,Mark Kleinschmidt,,Completed,Q1 2026,2/18/2026,5/19/2026,,,,,,,,
+Precis Screening,Michelle Foye,michelle@precisscreening.com,Passport Premium,Brandon Shamim,,Completed,Q2 2026,4/22/2026,7/21/2026,,,,,,,,
+Yacht Management Services,Nicolle DeRosa,nd@yachtmgtservices.com,Passport Premium,Jenny DuFresne,,Completed,Q4 2025,9/30/2025,3/29/2026,,,,,,,,
+"JHOG Design & Development, Inc.",Sandra  Choi,sandra@jhogdevelopment.com,Passport Premium,Joe Saari,,Completed,Q1 2026,3/12/2026,6/10/2026,,,,,,,,
+"Millennium Franchise Group, LLC dba Hacking Solutions",Tony Beaman,tony.beaman@hackingsolutions.com,Passport Premium,Adam Riggs-Zeigen,,Completed,Q2 2026,5/8/2026,8/6/2026,,,,,,,,
+"HR E-Z, Inc.",Tracy Jackson,Tracy@hrezinc.com,Passport Premium,Kim Davis King,,Completed,Q2 2026,4/2/2026,7/1/2026,,,,,,,,
+Harvey Counseling Services,Angela Harvey,angela@harveycounselingservices.com,Zebra Leadership,Emily Marasco,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+AB Contracting & Development,Ashley Brume,ashley@abheat-cool.com,Zebra Leadership,Emily Marasco,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+Transcend Translation,Cyle Adair,cyle@transcendtranslation.com,Zebra Leadership,Emily Marasco,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+BioMojo LLC,Jerry Heneghan,jerry@biomojo.com,Zebra Leadership,Jenny DuFresne,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+Sarah Car Care,Mohamed Mohamedein,mohamed@sarahcarcare.com,Zebra Leadership,Jenny DuFresne,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+Nature's Syrup Hair and Skin Care,Da'Vonna Pittman,devonna@naturessyrup.com,Passport Premium,Adam Riggs-Zeigen,,Dropped,Q4 2025,10/24/2025,,1/22/2026,,,,,,,
+Maven Workforce,Vikram Wadhawan,vikram@mavenworkforce.com,Zebra Leadership,Jenny DuFresne,Spring 2026,Completed,Q1 2026,2/12/2026,4/23/2026,,,,,,,,
+"Antigua, Inc",Edith De La Cruz,edelacruz@antiguac.com,Passport Premium,,,Active,,,,,,,,,,,
+"SnapIT Solutions, LLC",Neelima Parasker,neelima@snapit.solutions,Passport Premium,Kim Davis King,,Completed,Q2 2026,6/1/2026,8/30/2026,,,,,,,,
+GetSocial,Teja Smith,teja@getsocialwithteja.com,FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Los Angeles,CA,"$750,000",GetSocial_Teja_Logo.png,State: CA | Rev: $750k | Web: getsocialwithteja.com
+TLC Rents,Reuben Ayoub,reuben@tlcrents.com,FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Atlanta,GA,"$2,000,000",TLC_Reuben_Logo.png,State: GA | Rev: $2M | Web: tlcrents.com
+SWE Solutions,Stephanie Wong,swong@swe-solutions.com,FastPath,,Fall 2026,Completed,Q3 2026,10/5/2026,11/20/2026,,,FastPath Pitch,Naperville,IL,"$3,500,000",SWE_StephanieWong_Logo.png,State: IL | Rev: $3.5M | Web: swe-solutions.com
+Prosperity Property Services,Stephanie Benison,"sbenison@prosperitypropertyservices.com, info@prosperitypropertyservices.com",FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Calumet Park,IL,"$750,000",PPS_StephanieBenison_Logo.png,State: IL | Rev: $750k | Web: prosperitypropertyservices.com
+SpatialGIS,Kendrick Faison,kendrick@spatialgisservices.com,FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Fayetteville,NC,"$1,000,000",spatialgis-kendrick_faison-logo.png,State: NC / MD / MO | Rev: $1M | Web: spatialgisservices.com
+Gladys’ Cleaning Service,Gladys Vonglahn,"info@gladyscleaningservice.com, gladyscleaningservicellc@gmail.com",FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Union,NJ,"$950,000",GladysCleaning_Gladys_Logo.png,State: NJ | Rev: $950k | Web: gladyscleaningservice.com
+Twipes,Al Bozorgi/Ellenor McIntosh,"alborz@twipes.com, assets@twipes.com, liz@twipes.com, elle@twipes.com",FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Buffalo,NY,"$1,500,000",Twipes_AL_Logo.png,State: NY / UK | Rev: $1.5M | Web: twipes.com
+Riveo Creative,Elin Barton,"ebarton@riveocreative.com, info@riveocreative.com",FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Vestal,NY,"$750,000",Riveo_Elin_Logo.jpg,State: NY | Rev: $750k | Web: riveocreative.com
+USA Mobile Drug Testing,Joslyn Tatum,joslyn.tatum@usamdt.com,FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Plano,TX,"$750,000",USAMDT_Joslyn_Logo.png,State: TX | Rev: $750k | Web: usamdt.com/dallas
+EPINEC,Obi Ibeto,"obiibeto@epinec.us, info@epinec.us",FastPath,,Fall 2026,Completed,,10/5/2026,11/20/2026,,,FastPath Pitch,Belmont,MA,"$750,000",EPINEC_Obi_Logo.png,State: WY / MA | Rev: $750k | Web: epinec.us
+D3 Delivery LLC,Jelissa Thomas,contact@d3-delivery.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+Nika Corporate Housing LLC,Dominique Cagle,dominique@nikacorporatehousing.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+628 Digital Design,Samantha Williams,info@628digitaldesign.co,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+Institute for Knowledge Translation,Jenni Moore,jmoore@knowledgetranslation.org,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+Village Financial Services LLC,Olivia Allen,olivia@villagefs.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+Bourke Accounting LLC,Pending,Pending,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+LionsPride Associates,Wendy Hernández,wendy@lionsprideassociates.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,
+Testlify,Namrata Kamdar,namrata@testlify.com,Zebra Leadership,,Fall 2026,Waiting / Active,,7/16/2026,,,,,,,,,Community
+House Of Payne construction and maintenance,AJ Payne,aj@houseofpaynecm.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,Zebra
+GiggaGov Inc.,Amy Canales,contractsguru@gmail.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,Zebra
+"ONE Language Services Provider, LLC",Marcelo Cedeno,development@one-lsp.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,Zebra
+Geopogo,Mike Hoppe,mhoppe@geopogo.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,,,,,Zebra
+TLC Rents,Reuben Ayoub,reuben@tlcrents.com,Zebra Leadership,,Fall 2026,Completed,Q3 2026,7/16/2026,9/24/2026,,,,Atlanta,GA,"$2,000,000",TLC_Reuben_Logo.png,Zebra
+Harden Enterprise Services LLC,Clyde Harden Jr.,admin@heservices-llc.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+40 Dreams Catering,Adrienne Fudge,adrienne@40dreams.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+Mamaya Health,Amy Green,amy@mamayahealth.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+Hair Du Jour,Antoinette Morris,hairstylist215@yahoo.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+Prosperity Property Services,Stephanie Humphrey Benison,info@prosperitypropertyservices.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,Calumet Park,IL,"$750,000",PPS_StephanieBenison_Logo.png,
+Mirai Clinical,Koko Hayashi,kokohayashi@gmail.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+TMH Behavioral Services,Latosha Davis,ldavis@tmhbehavioralservices.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+Teamficient,Mayra Khan,mayra@teamficient.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+Blu Digital Group,Paulette Pantoja,me@paulettepantoja.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+"SMG Business Services, LLC",Silvia Guardado,silvia@smgbusinessservices.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+The Tidy Queens Corp,Shian Jno-Lewis,slewis@thetidyqueens.com,Zebra Leadership,,Winter 2025,Waiting / Active,,2/14/2025,,,,,,,,,
+
