@@ -814,11 +814,15 @@ const COST_LEDGER = [
   { item: 'Spring Pitch: Executive Dinner (Seasons 52)', category: 'Pitch Events', entity: 'FFCP', amount: 424.56, note: '6 attendees @ $70.76/person' },
   { item: 'Spring Pitch: Catering (Cooley Sponsored)', category: 'Pitch Events', entity: 'FFCDC', amount: 0.00, note: '$976.48 gross offset by $1,000 Cooley gift' },
 
-  // Program Delivery & Tools
-  { item: 'MYBOSS Delivery Estimate (42 Billable)', category: 'Program Tools', entity: 'Combined', amount: 12600.00, note: '42 activated participants @ $300/ea' },
+  // Core Program Delivery & Tools ($10,940.00)
+  { item: 'MYBOSS Standard Delivery (31 Billable)', category: 'Program Tools', entity: 'Combined', amount: 9300.00, note: '31 standard participants @ $300/ea (excl. COSD)' },
   { item: 'CESIM Simulations (16 Seats)', category: 'Program Tools', entity: 'Combined', amount: 1280.00, note: '6 Spring + 10 Fall seats @ $80.00/seat' },
   { item: 'DISC Assessments (15 Reports)', category: 'Program Tools', entity: 'Combined', amount: 360.00, note: '5 Spring + 10 Fall reports @ $24.00/report' },
-  { item: 'Adam Riggs-Zeigen (Internal / Non-Invoiced)', category: 'Facilitators', entity: 'FFCP', amount: 0.00, note: '~28 hrs Passport Premium 1:1 + SME & Pitch MC' }
+  { item: 'Adam Riggs-Zeigen (Internal / Non-Invoiced)', category: 'Facilitators', entity: 'FFCP', amount: 0.00, note: '~28 hrs Passport Premium 1:1 + SME & Pitch MC' },
+
+  // County of San Diego (COSD) Contract Delivery (Separated from Core Budget)
+  { item: 'COSD: MYBOSS w/ Accounting (11 CORE)', category: 'COSD Contract', entity: 'COSD', amount: 0.00, note: '11 CORE bookkeeping clients (COSD funded; rate TBD)' },
+  { item: 'COSD: CORE & BUILD Program Delivery', category: 'COSD Contract', entity: 'COSD', amount: 0.00, note: '75 CORE + 4 BUILD activated (COSD contract budget)' }
 ];
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -856,7 +860,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (countEl) countEl.textContent = `Showing ${filtered.length} line items`;
 
     tbody.innerHTML = filtered.map(r => {
-      const displayAmt = (r.amount === 0 && r.note.includes('Non-Invoiced')) ? '.00 (Internal)' : formatMoney(r.amount);
+      const displayAmt = (r.amount === 0 && r.note.includes('Non-Invoiced')) ? '.00 (Internal)' : ((r.amount === 0 && r.category === 'COSD Contract') ? '[COSD Budget]' : formatMoney(r.amount));
       return `
         <tr>
           <td>
@@ -923,4 +927,5 @@ document.addEventListener('DOMContentLoaded', () => {
   if (entSelect) entSelect.addEventListener('change', renderCostSection);
   renderCostSection();
 });
+
 
