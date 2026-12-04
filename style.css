@@ -1303,3 +1303,55 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
   font-size: 0.72rem;
   color: var(--ink-soft);
 }
+
+/* =========================================
+   EXECUTIVE PROGRESSIVE DISCLOSURE DRAWERS
+   ========================================= */
+.drawer-bar {
+  margin-top: 1.35rem;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.drawer-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--white);
+  color: #082B64;
+  border: 1.5px solid #082B64;
+  border-radius: 999px;
+  padding: 0.55rem 1.2rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(8, 43, 100, 0.06);
+}
+
+.drawer-toggle:hover,
+.drawer-toggle[aria-expanded="true"] {
+  background: #082B64;
+  color: #FFFFFF;
+}
+
+.drawer-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #F5A623;
+  color: #082B64;
+  font-weight: 900;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.drawer-panel {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px dashed var(--border);
+}

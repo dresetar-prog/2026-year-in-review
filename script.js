@@ -930,3 +930,71 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
 
+
+/* ============================================================================
+   F. PROGRESSIVE DISCLOSURE DRAWERS (+) & SECTION 9 SUMMARY TABLE
+   ============================================================================ */
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.drawer-toggle').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.getAttribute('data-target');
+      const panel = document.getElementById(targetId);
+      if (!panel) return;
+
+      const isHidden = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden');
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+
+      const icon = btn.querySelector('.drawer-icon');
+      if (icon) icon.textContent = isHidden ? '−' : '+';
+
+      // Re-trigger Chart.js or Leaflet resize if revealed inside a hidden drawer
+      window.dispatchEvent(new Event('resize'));
+    });
+  });
+
+  // Populate Section 9 Executive Cohort Outcomes Summary Table from data/participants.csv
+  if (typeof Papa !== 'undefined') {
+    Papa.parse('data/participants.csv', {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: (results) => {
+        const tbody = document.getElementById('cohortSummaryBody');
+        if (!tbody || !results.data) return;
+
+        const programs = ['FastPath', 'Zebra Leadership', 'MYBOSS', 'Passport Premium', 'Passport Community'];
+        const rowsHtml = programs.map(prog => {
+          const subset = results.data.filter(r => (r.Program || '').trim().toLowerCase() === prog.toLowerCase());
+          const total = subset.length;
+          const completed = subset.filter(r => (r.Current_Status || '').toLowerCase().includes('comp')).length;
+          const dropped = subset.filter(r => (r.Current_Status || '').toLowerCase().includes('drop')).length;
+          const pipeline = subset.filter(r => (r.Current_Status || '').toLowerCase().includes('awaiting') || (r.Cohort || '').includes('2027')).length;
+          const active = total - completed - dropped - pipeline;
+
+          return `
+            <tr>
+              <td><strong>${prog}</strong></td>
+              <td style="text-align: center;">${total}</td>
+              <td style="text-align: center; color: #007A6D; font-weight: 700;">${completed}</td>
+              <td style="text-align: center;">${active}</td>
+              <td style="text-align: center;">${pipeline}</td>
+              <td style="text-align: center; color: #991B1B;">${dropped}</td>
+            </tr>
+          `;
+        }).join('');
+
+        tbody.innerHTML = rowsHtml + `
+          <tr style="background: #EEF2F8;">
+            <td><strong>CORE &amp; BUILD (COSD Contract)</strong></td>
+            <td style="text-align: center;">90 Activated</td>
+            <td style="text-align: center;">In Progress / Concluding</td>
+            <td style="text-align: center;">—</td>
+            <td style="text-align: center;">Concludes 2026</td>
+            <td style="text-align: center;">—</td>
+          </tr>
+        `;
+      }
+    });
+  }
+});
