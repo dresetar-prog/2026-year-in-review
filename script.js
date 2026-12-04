@@ -328,8 +328,13 @@ document.addEventListener('DOMContentLoaded', () => {
           },
           y: {
             beginAtZero: true,
+            max: isMonthly ? 1200 : 600,
             grid: { color: '#E6ECF5' },
-            ticks: { font: { family: 'Montserrat', weight: '600', size: 11 }, color: '#4A5872' }
+            ticks: {
+              stepSize: isMonthly ? 200 : 100,
+              font: { family: 'Montserrat', weight: '600', size: 11 },
+              color: '#4A5872'
+            }
           }
         }
       }
@@ -673,3 +678,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
