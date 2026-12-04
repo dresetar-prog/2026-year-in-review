@@ -136,8 +136,8 @@
           </div>
           <div class="stat-card">
             <h3>Passport On-Demand</h3>
-            <div class="stat-number small-num">[INSERT NUMBER]</div>
-            <p class="stat-desc">Active Members</p>
+            <div class="stat-number small-num">3,434</div>
+            <p class="stat-desc">New Founders Joined (+160.7% vs. 2025)</p>
           </div>
           <div class="stat-card">
             <h3>Passport Premium</h3>
@@ -317,29 +317,60 @@
       <div class="container">
         <div class="calendar-header-row">
           <div class="section-header" style="margin-bottom: 0;">
-            <span class="section-tag">08 | Platform Engagement</span>
-            <h2>2026 Activity Pulse and Activation Spikes</h2>
+            <span class="section-tag">08 | Platform Engagement and YoY Growth</span>
+            <h2 id="pulseSectionTitle">2026 Passport On-Demand Activity Pulse</h2>
           </div>
 
-          <div class="year-toggle" role="group" aria-label="Select Activity Chart View">
-            <button type="button" class="toggle-btn active" data-pulse-view="monthly">Monthly Overview</button>
-            <button type="button" class="toggle-btn" data-pulse-view="daily">Daily Login Spikes</button>
+          <div class="map-controls-bar">
+            <div class="year-toggle" role="group" aria-label="Select Activity Year">
+              <button type="button" class="toggle-btn active" data-pulse-year="2026">2026</button>
+              <button type="button" class="toggle-btn" data-pulse-year="2025">2025</button>
+            </div>
+
+            <div class="year-toggle" role="group" aria-label="Select Activity Chart View">
+              <button type="button" class="toggle-btn active" data-pulse-view="monthly">Monthly Overview</button>
+              <button type="button" class="toggle-btn" data-pulse-view="daily">Daily Join Spikes</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified KPI Summary Strip -->
+        <div class="grid-4" style="margin-bottom: 1.25rem;">
+          <div class="stat-card gold-top" style="padding: 1rem 1.25rem;">
+            <div class="stat-label" style="font-size: 0.75rem;">2026 New Founders</div>
+            <div class="stat-number small-num" style="margin: 0.1rem 0;">3,434</div>
+            <p class="stat-desc" style="font-size: 0.8rem;">+160.7% growth over 2025</p>
+          </div>
+          <div class="stat-card" style="padding: 1rem 1.25rem;">
+            <div class="stat-label" style="font-size: 0.75rem;">2025 New Founders</div>
+            <div class="stat-number small-num" style="margin: 0.1rem 0;">1,318</div>
+            <p class="stat-desc" style="font-size: 0.8rem;">408 returned in 2026</p>
+          </div>
+          <div class="stat-card" style="padding: 1rem 1.25rem;">
+            <div class="stat-label" style="font-size: 0.75rem;">Assessment Completed</div>
+            <div class="stat-number small-num" style="margin: 0.1rem 0;">84.6%</div>
+            <p class="stat-desc" style="font-size: 0.8rem;">2,906 diagnostics finished</p>
+          </div>
+          <div class="stat-card" style="padding: 1rem 1.25rem;">
+            <div class="stat-label" style="font-size: 0.75rem;">100% Curriculum Grads</div>
+            <div class="stat-number small-num" style="margin: 0.1rem 0;">740</div>
+            <p class="stat-desc" style="font-size: 0.8rem;">55.5% avg active completion</p>
           </div>
         </div>
 
         <div class="pulse-card">
           <div class="pulse-top-bar">
             <div class="pulse-legend">
-              <span><i class="dot" style="background: #082B64;"></i> Passport On-Demand Logins</span>
-              <span><i class="dot" style="background: #00A896;"></i> New Founder Joins</span>
-              <span><i class="dot" style="background: #F5A623;"></i> Cohort Activation Milestone</span>
+              <span><i class="dot" style="background: #082B64;"></i> New Founders Joined (date_joined)</span>
+              <span><i class="dot" style="background: #00A896;"></i> Active Users by Last Login</span>
+              <span><i class="dot" style="background: #F5A623;"></i> Key Onboarding Spike</span>
             </div>
             <div class="milestone-callout" id="milestoneCallout">
-              Click any gold milestone dot on the chart to inspect cohort launch details
+              Click any gold milestone dot or pill below to inspect onboarding spikes
             </div>
           </div>
 
-          <div class="chart-wrapper">
+          <div class="chart-wrapper" style="height: 275px;">
             <canvas id="activityPulseChart"></canvas>
           </div>
 
@@ -625,4 +656,5 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
