@@ -1257,3 +1257,49 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
 .dir-meta-item.dropped-item strong {
   color: #991B1B;
 }
+
+/* =========================================
+   SECTION 5: ITEMIZED COST LEDGER TABLE
+   ========================================= */
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.cost-table th {
+  background: #082B64;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  position: sticky;
+  top: 0;
+}
+
+.cost-table td {
+  padding: 0.55rem 0.75rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.cost-table tr:nth-child(even) td {
+  background: var(--slate);
+}
+
+.cost-table td strong {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #082B64;
+}
+
+.cost-note-sub {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}

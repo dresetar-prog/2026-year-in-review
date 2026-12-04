@@ -783,3 +783,142 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
+/* ============================================================================
+   E. SECTION 5: INTERACTIVE DELIVERY AND VENDOR INVESTMENT EXPLORER
+   ============================================================================ */
+const COST_LEDGER = [
+  // Facilitators & Coaches (2026 Approved Invoices = $123,818.50)
+  { item: 'Jenny DuFresne (10 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 32924.00, note: 'Cohort facilitation and coaching' },
+  { item: 'Kim Davis King (19 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 27955.00, note: 'Lead facilitation and coaching' },
+  { item: 'Mark Kleinschmidt (15 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 22862.50, note: 'Facilitation and advisory' },
+  { item: 'Joe Saari (4 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 18625.00, note: 'Financial wellness and coaching' },
+  { item: 'Brandon Shamim (13 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 16452.00, note: 'CESIM simulation and facilitation' },
+  { item: 'Emily Marasco (2 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 4000.00, note: 'Program facilitation' },
+  { item: 'Jessica Hardy (2 Invoices)', category: 'Facilitators', entity: 'Combined', amount: 1000.00, note: 'Subject matter expert sessions' },
+
+  // Fall FastPath Pitch Event ($15,087.76 verified total)
+  { item: 'Fall Pitch: Participant Dinner', category: 'Pitch Events', entity: 'FFCP', amount: 3455.18, note: '16 attendees (13 founders + 3 team)' },
+  { item: 'Fall Pitch: Participant Hotel', category: 'Pitch Events', entity: 'FFCDC', amount: 3301.20, note: '9 founders ($366.80 avg)' },
+  { item: 'Fall Pitch: Participant Flights', category: 'Pitch Events', entity: 'FFCDC', amount: 3276.80, note: '9 founders ($364.09 avg)' },
+  { item: 'Fall Pitch: Award Prizes', category: 'Pitch Events', entity: 'FFCDC', amount: 2100.00, note: '5 award recipients' },
+  { item: 'Fall Pitch: Staff Hotel', category: 'Pitch Events', entity: 'FFCP', amount: 1223.17, note: '1 staff room' },
+  { item: 'Fall Pitch: Catering', category: 'Pitch Events', entity: 'FFCDC', amount: 1063.49, note: '20 attendees ($53.17 avg)' },
+  { item: 'Fall Pitch: Staff Flight', category: 'Pitch Events', entity: 'FFCP', amount: 473.81, note: '1 staff flight' },
+  { item: 'Fall Pitch: Staff Transport', category: 'Pitch Events', entity: 'FFCP', amount: 116.91, note: 'Ground transportation' },
+  { item: 'Fall Pitch: Materials and Printing', category: 'Pitch Events', entity: 'FFCP', amount: 77.20, note: '9 packets ($8.58 avg)' },
+
+  // Spring FastPath Pitch Event ($6,073.21 net; $976.48 catering offset by Cooley $1,000 donation)
+  { item: 'Spring Pitch: Hotels (Hilton La Jolla)', category: 'Pitch Events', entity: 'FFCP', amount: 4048.65, note: '5 rooms (4 founders + coordinator)' },
+  { item: 'Spring Pitch: Founder Flight Subsidies', category: 'Pitch Events', entity: 'FFCP', amount: 1600.00, note: '4 founders @ $400 cap via Balboa' },
+  { item: 'Spring Pitch: Executive Dinner (Seasons 52)', category: 'Pitch Events', entity: 'FFCP', amount: 424.56, note: '6 attendees @ $70.76/person' },
+  { item: 'Spring Pitch: Catering (Cooley Sponsored)', category: 'Pitch Events', entity: 'FFCDC', amount: 0.00, note: '$976.48 gross offset by $1,000 Cooley gift' },
+
+  // Program Delivery & Tools
+  { item: 'MYBOSS Delivery Estimate (42 Billable)', category: 'Program Tools', entity: 'Combined', amount: 12600.00, note: '42 activated participants @ $300/ea' },
+  { item: 'CESIM Simulations (16 Seats)', category: 'Program Tools', entity: 'Combined', amount: 0.00, note: '6 Spring + 10 Fall seats (Rate TBD)' },
+  { item: 'DISC Assessments (15 Users)', category: 'Program Tools', entity: 'Combined', amount: 0.00, note: '5 Spring + 10 Fall users (Rate TBD)' }
+];
+
+document.addEventListener('DOMContentLoaded', () => {
+  const catSelect = document.getElementById('costCategoryFilter');
+  const entSelect = document.getElementById('costEntityFilter');
+  const tbody = document.getElementById('costTableBody');
+  const countEl = document.getElementById('costRowCount');
+  const bannerTotal = document.getElementById('costBannerTotal');
+  const bannerLabel = document.getElementById('costBannerLabel');
+  let costChart = null;
+
+  if (!tbody) return;
+
+  function formatMoney(val) {
+    return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function renderCostSection() {
+    const catVal = catSelect ? catSelect.value : 'ALL';
+    const entVal = entSelect ? entSelect.value : 'ALL';
+
+    const filtered = COST_LEDGER.filter(row => {
+      const catOk = catVal === 'ALL' || row.category === catVal;
+      const entOk = entVal === 'ALL' || row.entity === entVal;
+      return catOk && entOk;
+    });
+
+    const totalSum = filtered.reduce((acc, r) => acc + r.amount, 0);
+    if (bannerTotal) bannerTotal.textContent = formatMoney(totalSum);
+    if (bannerLabel) {
+      bannerLabel.textContent = (catVal === 'ALL' && entVal === 'ALL')
+        ? 'Verified 2026 Delivery and Event Investment'
+        : `Filtered Investment (${catVal === 'ALL' ? 'All Categories' : catVal} • ${entVal === 'ALL' ? 'All Entities' : entVal})`;
+    }
+    if (countEl) countEl.textContent = `Showing ${filtered.length} line items`;
+
+    tbody.innerHTML = filtered.map(r => {
+      const displayAmt = (r.amount === 0 && r.note.includes('Rate TBD')) ? '[Rate TBD]' : formatMoney(r.amount);
+      return `
+        <tr>
+          <td>
+            <strong>${r.item}</strong>
+            <span class="cost-note-sub">${r.note}</span>
+          </td>
+          <td>${r.category}</td>
+          <td>${r.entity}</td>
+          <td style="text-align: right;"><strong>${displayAmt}</strong></td>
+        </tr>
+      `;
+    }).join('');
+
+    // Render top items horizontal bar chart
+    const ctx = document.getElementById('costBreakdownChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+
+    const topItems = [...filtered].filter(r => r.amount > 0).sort((a, b) => b.amount - a.amount).slice(0, 8);
+    if (costChart) costChart.destroy();
+
+    costChart = new Chart(ctx, {
+      type: 'bar',
+      data: {
+        labels: topItems.map(i => i.item.replace(/\s*\(.*?\)/g, '')),
+        datasets: [{
+          label: '2026 Cost ($)',
+          data: topItems.map(i => i.amount),
+          backgroundColor: topItems.map(i => i.category === 'Facilitators' ? '#082B64' : (i.category === 'Pitch Events' ? '#F5A623' : '#00A896')),
+          borderRadius: 6
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#082B64',
+            callbacks: {
+              label: (ctx) => ' $' + ctx.parsed.x.toLocaleString('en-US', { minimumFractionDigits: 2 })
+            }
+          }
+        },
+        scales: {
+          x: {
+            beginAtZero: true,
+            grid: { color: '#E6ECF5' },
+            ticks: {
+              callback: (v) => '$' + (v / 1000).toFixed(0) + 'k',
+              font: { family: 'Montserrat', weight: '600', size: 11 }
+            }
+          },
+          y: {
+            grid: { display: false },
+            ticks: { font: { family: 'Poppins', weight: '600', size: 11 }, color: '#082B64' }
+          }
+        }
+      }
+    });
+  }
+
+  if (catSelect) catSelect.addEventListener('change', renderCostSection);
+  if (entSelect) entSelect.addEventListener('change', renderCostSection);
+  renderCostSection();
+});

@@ -242,40 +242,65 @@
     <!-- SECTION 5: DELIVERY AND VENDOR INVESTMENT -->
     <section class="slide alt-bg" id="section-5">
       <div class="container">
-        <div class="section-header">
-          <span class="section-tag">05 | Ecosystem Reinvestment</span>
-          <h2>Delivery and Vendor Investment</h2>
+        <div class="calendar-header-row">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">05 | Ecosystem Reinvestment</span>
+            <h2>Delivery and Vendor Investment</h2>
+          </div>
+
+          <div class="map-controls-bar">
+            <select id="costCategoryFilter" class="map-select" aria-label="Filter Costs by Category">
+              <option value="ALL">All Expense Categories</option>
+              <option value="Facilitators">Facilitators and Coaches ($123,818.50)</option>
+              <option value="Pitch Events">FastPath Pitch Events ($21,160.97)</option>
+              <option value="Program Tools">Program Delivery and Tools ($12,600+)</option>
+            </select>
+
+            <select id="costEntityFilter" class="map-select" aria-label="Filter Costs by Funding Entity">
+              <option value="ALL">All Entities (FFCP and FFCDC)</option>
+              <option value="FFCP">FFCP</option>
+              <option value="FFCDC">FFCDC</option>
+              <option value="Combined">Combined / Shared</option>
+            </select>
+          </div>
         </div>
 
-        <div class="banner-card mb-2">
+        <div class="banner-card mb-2" style="padding: 1.35rem 1.75rem;">
           <div>
-            <span class="stat-label">Total Delivery and Expert Investment</span>
-            <p class="stat-desc">Total amount invoiced by facilitators, coaches, subject matter experts, and vendors</p>
+            <span class="stat-label" id="costBannerLabel">Verified 2026 Delivery and Event Investment</span>
+            <p class="stat-desc" id="costBannerDesc">Facilitators/SMEs ($123,818.50), Fall Pitch ($15,087.76), Spring Pitch Net ($6,073.21), and MYBOSS Est. ($12,600.00)</p>
           </div>
-          <div class="stat-number">[INSERT DOLLAR AMOUNT]</div>
+          <div class="stat-number" id="costBannerTotal">$157,579.47</div>
         </div>
 
-        <h3 class="subsection-title">Key Program and Event Line Items</h3>
-        <div class="grid-2">
-          <div class="stat-card">
-            <h3>CESIM Simulations</h3>
-            <div class="stat-number small-num">[INSERT DOLLAR AMOUNT]</div>
-            <p class="stat-desc">Interactive business strategy licensing</p>
+        <div class="grid-2" style="align-items: start;">
+          <!-- Left: Interactive Cost Breakdown Chart -->
+          <div class="pulse-card" style="padding: 1.25rem;">
+            <h3 class="subsection-title" style="margin-bottom: 0.75rem;">Investment Breakdown by Line Item</h3>
+            <div class="chart-wrapper" style="height: 290px;">
+              <canvas id="costBreakdownChart"></canvas>
+            </div>
           </div>
-          <div class="stat-card">
-            <h3>DISC Assessments</h3>
-            <div class="stat-number small-num">[INSERT DOLLAR AMOUNT]</div>
-            <p class="stat-desc">Founder leadership and team profiling</p>
-          </div>
-          <div class="stat-card">
-            <h3>Spring FastPath Pitch Event</h3>
-            <div class="stat-number small-num">[INSERT DOLLAR AMOUNT]</div>
-            <p class="stat-desc">Production and venue delivery costs</p>
-          </div>
-          <div class="stat-card">
-            <h3>Fall FastPath Pitch Event</h3>
-            <div class="stat-number small-num">[INSERT DOLLAR AMOUNT]</div>
-            <p class="stat-desc">Production and venue delivery costs</p>
+
+          <!-- Right: Filterable Expense Ledger Table -->
+          <div class="pulse-card" style="padding: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.75rem;">
+              <h3 class="subsection-title" style="margin-bottom: 0;">Itemized Cost Ledger</h3>
+              <span id="costRowCount" style="font-size: 0.78rem; font-weight: 700; color: var(--ink-soft);">Showing all items</span>
+            </div>
+            <div style="max-height: 290px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px;">
+              <table class="cost-table">
+                <thead>
+                  <tr>
+                    <th>Line Item / Vendor</th>
+                    <th>Category</th>
+                    <th>Entity</th>
+                    <th style="text-align: right;">2026 Cost</th>
+                  </tr>
+                </thead>
+                <tbody id="costTableBody"></tbody>
+              </table>
+            </div>
           </div>
         </div>
       </div>
@@ -722,5 +747,6 @@
   <script src="script.js"></script>
 </body>
 </html>
+
 
 
