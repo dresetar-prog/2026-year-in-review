@@ -1442,3 +1442,32 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
   max-width: 84px;
   object-fit: contain;
 }
+
+/* =========================================
+   SECTION 6: 1ST PLACE PITCH WINNER CALLOUT
+   ========================================= */
+.winner-callout {
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.85rem;
+  background: #FFF9EC;
+  border-left: 4px solid #F5A623;
+  border-radius: 6px;
+  font-size: 0.82rem;
+}
+
+.winner-badge {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #B47208;
+  margin-bottom: 0.15rem;
+}
+
+.winner-callout strong {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #082B64;
+}
