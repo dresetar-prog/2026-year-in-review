@@ -1,4 +1,134 @@
-﻿document.addEventListener('DOMContentLoaded', () => {
+﻿/* ============================================================================
+   EASY EDIT ZONE: PASTE YOUR REAL 2026 PASSPORT ON-DEMAND NUMBERS HERE LATER
+   ============================================================================ */
+
+// 1. MONTHLY OVERVIEW DATA (Jan through Dec 2026)
+const MONTHLY_LABELS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const MONTHLY_LOGINS = [140, 215, 290, 410, 485, 360, 440, 495, 620, 710, 780, 640]; // [INSERT MONTHLY LOGINS]
+const MONTHLY_JOINS  = [28,  42,  55,  78,  84,  52,  74,  81,  112, 125, 134, 95];  // [INSERT MONTHLY NEW JOINS]
+
+// 2. DAILY LOGIN SPIKES DATA (Key 2026 Activation Dates and Peak Days)
+const DAILY_LABELS = [
+  'Jan 15', 'Feb 12 (Zebra)', 'Mar 10 (CORE)', 'Apr 13 (FastPath)',
+  'May 04 (MyBoss)', 'May 27 (Spring Pitch)', 'Jun 18', 'Jul 16 (Zebra Fall)',
+  'Aug 12 (BUILD)', 'Sep 28 (FastPath Fall)', 'Oct 14', 'Nov 20 (Fall Pitch)', 'Dec 08'
+];
+const DAILY_LOGINS = [42, 98, 115, 168, 142, 195, 88, 154, 136, 224, 179, 248, 120]; // [INSERT DAILY LOGINS]
+const DAILY_JOINS  = [8,  22, 26,  41,  34,  29,  14, 38,  31,  52,  35,  44,  19];  // [INSERT DAILY NEW JOINS]
+
+// 3. CLICKABLE COHORT ACTIVATION MILESTONES
+const COHORT_MILESTONES = [
+  {
+    id: 'zebra-winter',
+    label: 'Feb 12: Zebra Leadership',
+    monthIndex: 1,
+    dailyIndex: 1,
+    title: 'Zebra Leadership Winter Launch (Feb 12)',
+    detail: 'Cohort onboarding triggered a sharp surge in leadership module logins.'
+  },
+  {
+    id: 'core-launch',
+    label: 'Mar 10: CORE Cohort',
+    monthIndex: 2,
+    dailyIndex: 2,
+    title: 'County of San Diego CORE Activation (Mar 10)',
+    detail: 'New San Diego founders activated digital playbooks and financial diagnostics.'
+  },
+  {
+    id: 'fastpath-spring',
+    label: 'Apr 13: Spring FastPath',
+    monthIndex: 3,
+    dailyIndex: 3,
+    title: 'Spring FastPath Cohort Launch (Apr 13)',
+    detail: '18-session executive accelerator kicked off alongside CESIM business simulations.'
+  },
+  {
+    id: 'myboss-launch',
+    label: 'May 04: MyBoss Launch',
+    monthIndex: 4,
+    dailyIndex: 4,
+    title: 'MyBoss Cohort Activation (May 04)',
+    detail: 'Early-stage founders joined Passport On-Demand foundational tracks.'
+  },
+  {
+    id: 'build-launch',
+    label: 'Aug 12: BUILD Cohort',
+    monthIndex: 7,
+    dailyIndex: 8,
+    title: 'County of San Diego BUILD Activation (Aug 12)',
+    detail: 'Growth-stage cohort activated operations and capital readiness modules.'
+  },
+  {
+    id: 'fastpath-fall',
+    label: 'Sep 28: Fall FastPath',
+    monthIndex: 8,
+    dailyIndex: 9,
+    title: 'Fall FastPath Cohort Launch (Sep 28)',
+    detail: 'Highest annual platform login spike ahead of the Nov 19–20 San Diego Pitch Event.'
+  }
+];
+
+/* ============================================================================
+   BUILT-IN US CITY / STATE COORDINATES (WORKS 100% OFFLINE ON GITHUB PAGES)
+   ============================================================================ */
+const US_CITY_COORDS = {
+  'san diego,ca': [32.7157, -117.1611],
+  'los angeles,ca': [34.0522, -118.2437],
+  'san francisco,ca': [37.7749, -122.4194],
+  'irvine,ca': [33.6846, -117.8265],
+  'chicago,il': [41.8781, -87.6298],
+  'naperville,il': [41.7508, -88.1535],
+  'calumet park,il': [41.6625, -87.6584],
+  'dallas,tx': [32.7767, -96.7970],
+  'plano,tx': [33.0198, -96.6989],
+  'houston,tx': [29.7604, -95.3698],
+  'austin,tx': [30.2672, -97.7431],
+  'fort worth,tx': [32.7555, -97.3308],
+  'new york,ny': [40.7128, -74.0060],
+  'buffalo,ny': [42.8864, -78.8784],
+  'vestal,ny': [42.0851, -76.0541],
+  'union,nj': [40.6976, -74.2632],
+  'newark,nj': [40.7357, -74.1724],
+  'philadelphia,pa': [39.9526, -75.1652],
+  'atlanta,ga': [33.7490, -84.3880],
+  'belmont,ma': [42.3959, -71.1786],
+  'boston,ma': [42.3601, -71.0589],
+  'fayetteville,nc': [35.0527, -78.8784],
+  'charlotte,nc': [35.2271, -80.8431],
+  'odenton,md': [39.0840, -76.7002],
+  'baltimore,md': [39.2904, -76.6122],
+  'st. louis,mo': [38.6270, -90.1994],
+  'sheridan,wy': [44.7972, -106.9562],
+  'miami,fl': [25.7617, -80.1918],
+  'seattle,wa': [47.6062, -122.3321],
+  'denver,co': [39.7392, -104.9903],
+  'phoenix,az': [33.4484, -112.0740]
+};
+
+const US_STATE_CENTERS = {
+  'AL': [32.8067, -86.7911], 'AK': [61.3707, -152.4044], 'AZ': [33.7298, -111.4312],
+  'AR': [34.9697, -92.3731], 'CA': [36.1162, -119.6816], 'CO': [39.0598, -105.3111],
+  'CT': [41.5978, -72.7554], 'DE': [39.3185, -75.5071], 'FL': [27.7663, -81.6868],
+  'GA': [33.0406, -83.6431], 'HI': [21.0943, -157.4983], 'ID': [44.2405, -114.4788],
+  'IL': [40.3495, -88.9861], 'IN': [39.8494, -86.2583], 'IA': [42.0115, -93.2105],
+  'KS': [38.5266, -96.7265], 'KY': [37.6681, -84.6701], 'LA': [31.1695, -91.8678],
+  'ME': [44.6939, -69.3819], 'MD': [39.0639, -76.8021], 'MA': [42.2302, -71.5301],
+  'MI': [43.3266, -84.5361], 'MN': [45.6945, -93.9002], 'MS': [32.7416, -89.6787],
+  'MO': [38.4561, -92.2884], 'MT': [46.9219, -110.4544], 'NE': [41.1254, -98.2681],
+  'NV': [38.3135, -117.0554], 'NH': [43.4525, -71.5639], 'NJ': [40.2989, -74.5210],
+  'NM': [34.8405, -106.2485], 'NY': [42.1657, -74.9481], 'NC': [35.6301, -79.8064],
+  'ND': [47.5289, -99.7840], 'OH': [40.3888, -82.7649], 'OK': [35.5653, -96.9289],
+  'OR': [44.5720, -122.0709], 'PA': [40.5908, -77.2098], 'RI': [41.6809, -71.5118],
+  'SC': [33.8569, -80.9450], 'SD': [44.2998, -99.4388], 'TN': [35.7478, -86.6923],
+  'TX': [31.0545, -97.5635], 'UT': [40.1500, -111.8624], 'VT': [44.0459, -72.7107],
+  'VA': [37.7693, -78.1700], 'WA': [47.4009, -121.4905], 'WV': [38.4912, -80.9545],
+  'WI': [44.2685, -89.6165], 'WY': [42.7559, -107.3025], 'DC': [38.9072, -77.0369]
+};
+
+document.addEventListener('DOMContentLoaded', () => {
+  /* ==========================================================================
+     A. ZOOM PRESENTATION ARROW KEY AND SLIDE NAVIGATION
+     ========================================================================== */
   const slides = Array.from(document.querySelectorAll('.slide'));
   const prevBtn = document.getElementById('prevBtn');
   const nextBtn = document.getElementById('nextBtn');
@@ -20,18 +150,24 @@
   prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
   nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
 
-  // Keyboard arrow navigation for Zoom presentations
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowRight' || e.key === 'PageDown') {
+  // Capture Up/Down arrows globally so clicking the map or chart never breaks Zoom presenting
+  window.addEventListener('keydown', (e) => {
+    const tag = document.activeElement ? document.activeElement.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') {
       e.preventDefault();
+      e.stopPropagation();
+      if (document.activeElement) document.activeElement.blur();
       goToSlide(currentIndex + 1);
-    } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft' || e.key === 'PageUp') {
+    } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
       e.preventDefault();
+      e.stopPropagation();
+      if (document.activeElement) document.activeElement.blur();
       goToSlide(currentIndex - 1);
     }
-  });
+  }, true);
 
-  // Automatically track current section when scrolling manually
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
@@ -39,12 +175,300 @@
         updateIndicator();
       }
     });
-  }, { threshold: 0.45 });
+  }, { threshold: 0.4 });
 
   slides.forEach((slide) => observer.observe(slide));
+  updateIndicator();
 
-  // 2026 vs. 2027 Program Calendar Toggle
-  const toggleBtns = document.querySelectorAll('.toggle-btn');
+  /* ==========================================================================
+     B. SECTION 8: 2026 ACTIVITY PULSE CHART (CHART.JS)
+     ========================================================================== */
+  let pulseView = 'monthly';
+  let activeMilestoneId = null;
+  let pulseChart = null;
+
+  const calloutEl = document.getElementById('milestoneCallout');
+  const pillsContainer = document.getElementById('milestonePills');
+
+  function highlightMilestone(m) {
+    activeMilestoneId = m.id;
+    calloutEl.textContent = `${m.title}: ${m.detail}`;
+    document.querySelectorAll('.m-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.mid === m.id);
+    });
+    if (pulseChart) pulseChart.update();
+  }
+
+  COHORT_MILESTONES.forEach((m) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'm-pill';
+    btn.dataset.mid = m.id;
+    btn.textContent = m.label;
+    btn.addEventListener('click', () => highlightMilestone(m));
+    pillsContainer.appendChild(btn);
+  });
+
+  function renderPulseChart() {
+    const ctx = document.getElementById('activityPulseChart');
+    if (!ctx || typeof Chart === 'undefined') return;
+
+    const isMonthly = pulseView === 'monthly';
+    const labels = isMonthly ? MONTHLY_LABELS : DAILY_LABELS;
+    const logins = isMonthly ? MONTHLY_LOGINS : DAILY_LOGINS;
+    const joins  = isMonthly ? MONTHLY_JOINS  : DAILY_JOINS;
+
+    const pointRadii = labels.map((_, idx) => {
+      const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+      if (!hit) return 3;
+      return hit.id === activeMilestoneId ? 10 : 7;
+    });
+
+    const pointColors = labels.map((_, idx) => {
+      const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+      return hit ? '#F5A623' : '#082B64';
+    });
+
+    if (pulseChart) pulseChart.destroy();
+
+    pulseChart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Passport On-Demand Logins',
+            data: logins,
+            borderColor: '#082B64',
+            backgroundColor: 'rgba(8, 43, 100, 0.08)',
+            borderWidth: 3,
+            fill: true,
+            tension: 0.35,
+            pointRadius: pointRadii,
+            pointHoverRadius: 10,
+            pointBackgroundColor: pointColors,
+            pointBorderColor: '#FFFFFF',
+            pointBorderWidth: 2
+          },
+          {
+            label: 'New Founder Joins',
+            data: joins,
+            borderColor: '#00A896',
+            backgroundColor: 'rgba(0, 168, 150, 0.12)',
+            borderWidth: 2.5,
+            fill: false,
+            tension: 0.35,
+            pointRadius: 4,
+            pointBackgroundColor: '#00A896'
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        interaction: { mode: 'index', intersect: false },
+        onClick: (_, elements) => {
+          if (!elements || !elements.length) return;
+          const idx = elements[0].index;
+          const hit = COHORT_MILESTONES.find(m => (isMonthly ? m.monthIndex : m.dailyIndex) === idx);
+          if (hit) highlightMilestone(hit);
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            backgroundColor: '#082B64',
+            titleFont: { family: 'Poppins', weight: '700' },
+            bodyFont: { family: 'Montserrat' },
+            padding: 12,
+            cornerRadius: 8
+          }
+        },
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { font: { family: 'Poppins', weight: '600', size: 11 }, color: '#4A5872' }
+          },
+          y: {
+            beginAtZero: true,
+            grid: { color: '#E6ECF5' },
+            ticks: { font: { family: 'Montserrat', weight: '600', size: 11 }, color: '#4A5872' }
+          }
+        }
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-pulse-view]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-pulse-view]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pulseView = btn.dataset.pulseView;
+      renderPulseChart();
+    });
+  });
+
+  renderPulseChart();
+
+  /* ==========================================================================
+     C. SECTION 9: NATIONAL PARTICIPANT MAP (LEAFLET + PAPAPARSE)
+     ========================================================================== */
+  let allParticipants = [];
+  let mapDisplayMode = 'pins';
+  let currentProgramFilter = 'ALL';
+  let leafletMap = null;
+  let markersLayer = null;
+
+  const fallbackCsvData = [
+    { Company: 'Sample Founder Co 1', City: 'San Diego', State: 'CA', Program: 'FastPath' },
+    { Company: 'Sample Founder Co 2', City: 'Chicago', State: 'IL', Program: 'Zebra Leadership' },
+    { Company: 'Sample Founder Co 3', City: 'Dallas', State: 'TX', Program: 'Passport Community' },
+    { Company: 'Sample Founder Co 4', City: 'New York', State: 'NY', Program: 'CORE' },
+    { Company: 'Sample Founder Co 5', City: 'Atlanta', State: 'GA', Program: 'BUILD' }
+  ];
+
+  function resolveCoordinates(row) {
+    if (row.Latitude && row.Longitude && !isNaN(parseFloat(row.Latitude)) && !isNaN(parseFloat(row.Longitude))) {
+      return [parseFloat(row.Latitude), parseFloat(row.Longitude)];
+    }
+    const city = (row.City || '').trim().toLowerCase();
+    const state = (row.State || '').trim().toUpperCase();
+    const key = `${city},${state.toLowerCase()}`;
+    if (US_CITY_COORDS[key]) {
+      const jitterLat = ((row.Company || '').length % 7 - 3) * 0.012;
+      const jitterLng = ((row.Program || '').length % 7 - 3) * 0.012;
+      return [US_CITY_COORDS[key][0] + jitterLat, US_CITY_COORDS[key][1] + jitterLng];
+    }
+    if (US_STATE_CENTERS[state]) {
+      return US_STATE_CENTERS[state];
+    }
+    return null;
+  }
+
+  function initMap() {
+    const mapEl = document.getElementById('participantMap');
+    if (!mapEl || typeof L === 'undefined') return;
+
+    leafletMap = L.map('participantMap', {
+      center: [38.5, -96.5],
+      zoom: 4,
+      scrollWheelZoom: false,
+      keyboard: false
+    });
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      attribution: '&copy; OpenStreetMap &copy; CARTO',
+      subdomains: 'abcd',
+      maxZoom: 18
+    }).addTo(leafletMap);
+
+    loadParticipantCsv();
+  }
+
+  function renderMapMarkers() {
+    if (!leafletMap) return;
+    if (markersLayer) leafletMap.removeLayer(markersLayer);
+
+    const filtered = allParticipants.filter(row => {
+      if (currentProgramFilter === 'ALL') return true;
+      return (row.Program || '').trim().toLowerCase() === currentProgramFilter.toLowerCase();
+    });
+
+    const pinIcon = L.divIcon({
+      className: 'ffcdc-pin',
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+
+    if (mapDisplayMode === 'cluster' && typeof L.markerClusterGroup === 'function') {
+      markersLayer = L.markerClusterGroup({
+        maxClusterRadius: 45,
+        iconCreateFunction: (cluster) => {
+          return L.divIcon({
+            html: `<span>${cluster.getChildCount()}</span>`,
+            className: 'ffcdc-cluster',
+            iconSize: [36, 36]
+          });
+        }
+      });
+    } else {
+      markersLayer = L.layerGroup();
+    }
+
+    let plottedCount = 0;
+    filtered.forEach(row => {
+      const coords = resolveCoordinates(row);
+      if (!coords) return;
+      plottedCount++;
+
+      const marker = L.marker(coords, { icon: pinIcon });
+      marker.bindPopup(`
+        <div style="font-family: 'Montserrat', sans-serif; min-width: 160px;">
+          <strong style="font-family: 'Poppins', sans-serif; color: #082B64; font-size: 13px; display: block;">${row.Company || 'Founder Company'}</strong>
+          <span style="color: #4A5872; font-size: 12px;">${row.City || ''}, ${row.State || ''}</span><br/>
+          <span style="display: inline-block; margin-top: 5px; background: #F5A623; color: #082B64; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px;">${row.Program || 'Program'}</span>
+        </div>
+      `);
+      markersLayer.addLayer(marker);
+    });
+
+    markersLayer.addTo(leafletMap);
+    document.getElementById('mapCountBadge').textContent = `${plottedCount} ${plottedCount === 1 ? 'Company' : 'Companies'} Mapped`;
+  }
+
+  function loadParticipantCsv() {
+    const statusNote = document.getElementById('mapStatusNote');
+    if (typeof Papa === 'undefined') {
+      allParticipants = fallbackCsvData;
+      statusNote.textContent = 'Showing sample locations';
+      renderMapMarkers();
+      return;
+    }
+
+    Papa.parse('data/participants.csv', {
+      download: true,
+      header: true,
+      skipEmptyLines: true,
+      complete: (results) => {
+        if (results.data && results.data.length > 0) {
+          allParticipants = results.data;
+          statusNote.textContent = 'Synced with data/participants.csv';
+        } else {
+          allParticipants = fallbackCsvData;
+          statusNote.textContent = 'Showing sample locations';
+        }
+        renderMapMarkers();
+      },
+      error: () => {
+        allParticipants = fallbackCsvData;
+        statusNote.textContent = 'Showing built-in sample preview (upload to GitHub Pages to read CSV)';
+        renderMapMarkers();
+      }
+    });
+  }
+
+  const programSelect = document.getElementById('programFilter');
+  if (programSelect) {
+    programSelect.addEventListener('change', (e) => {
+      currentProgramFilter = e.target.value;
+      renderMapMarkers();
+    });
+  }
+
+  document.querySelectorAll('[data-map-mode]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-map-mode]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      mapDisplayMode = btn.dataset.mapMode;
+      renderMapMarkers();
+    });
+  });
+
+  initMap();
+
+  /* ==========================================================================
+     D. SECTION 10: 2026 DELIVERED VS 2027 EXPECTED CALENDAR TOGGLE
+     ========================================================================== */
+  const toggleBtns = document.querySelectorAll('.toggle-btn[data-year]');
   const cal2026 = document.getElementById('cal-2026');
   const cal2027 = document.getElementById('cal-2027');
   const calendarTitle = document.getElementById('calendarTitle');

@@ -6,10 +6,16 @@
   <title>2026 Year in Review | Founders First CDC and CSBE</title>
   <link rel="icon" type="image/png" href="assets/logo-1.png" />
 
-  <!-- Official Founders First CDC Typography: Poppins + Montserrat -->
+  <!-- Official Typography: Poppins + Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Poppins:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet Map CSS (CDN) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -37,7 +43,7 @@
       </div>
 
       <div class="nav-controls">
-        <span class="slide-indicator" id="slideIndicator">Section 1 of 8</span>
+        <span class="slide-indicator" id="slideIndicator">Section 1 of 11</span>
         <button id="prevBtn" class="nav-btn" aria-label="Previous Section">&#8592; Prev</button>
         <button id="nextBtn" class="nav-btn" aria-label="Next Section">Next &#8594;</button>
       </div>
@@ -285,12 +291,90 @@
       </div>
     </section>
 
-    <!-- SECTION 8: 2026 DELIVERED & 2027 EXPECTED PROGRAM CALENDAR -->
+    <!-- SECTION 8: 2026 ACTIVITY PULSE AND ACTIVATION SPIKES -->
     <section class="slide" id="section-8">
       <div class="container">
         <div class="calendar-header-row">
           <div class="section-header" style="margin-bottom: 0;">
-            <span class="section-tag">08 | Cohort Schedule and Outlook</span>
+            <span class="section-tag">08 | Platform Engagement</span>
+            <h2>2026 Activity Pulse and Activation Spikes</h2>
+          </div>
+
+          <div class="year-toggle" role="group" aria-label="Select Activity Chart View">
+            <button type="button" class="toggle-btn active" data-pulse-view="monthly">Monthly Overview</button>
+            <button type="button" class="toggle-btn" data-pulse-view="daily">Daily Login Spikes</button>
+          </div>
+        </div>
+
+        <div class="pulse-card">
+          <div class="pulse-top-bar">
+            <div class="pulse-legend">
+              <span><i class="dot" style="background: #082B64;"></i> Passport On-Demand Logins</span>
+              <span><i class="dot" style="background: #00A896;"></i> New Founder Joins</span>
+              <span><i class="dot" style="background: #F5A623;"></i> Cohort Activation Milestone</span>
+            </div>
+            <div class="milestone-callout" id="milestoneCallout">
+              Click any gold milestone dot on the chart to inspect cohort launch details
+            </div>
+          </div>
+
+          <div class="chart-wrapper">
+            <canvas id="activityPulseChart"></canvas>
+          </div>
+
+          <div class="milestone-pills" id="milestonePills"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 9: NATIONAL PARTICIPANT MAP -->
+    <section class="slide alt-bg" id="section-9">
+      <div class="container">
+        <div class="calendar-header-row">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">09 | Coast to Coast Impact</span>
+            <h2>National Participant Map</h2>
+          </div>
+
+          <div class="map-controls-bar">
+            <select id="programFilter" class="map-select" aria-label="Filter Map by Program">
+              <option value="ALL">All Programs</option>
+              <option value="FastPath">FastPath</option>
+              <option value="Zebra Leadership">Zebra Leadership</option>
+              <option value="MyBoss">MyBoss</option>
+              <option value="Passport On-Demand">Passport On-Demand</option>
+              <option value="Passport Premium">Passport Premium</option>
+              <option value="Passport Community">Passport Community</option>
+              <option value="CORE">CORE</option>
+              <option value="BUILD">BUILD</option>
+            </select>
+
+            <div class="year-toggle" role="group" aria-label="Select Map Display Mode">
+              <button type="button" class="toggle-btn active" data-map-mode="pins">Individual Pins</button>
+              <button type="button" class="toggle-btn" data-map-mode="cluster">Cluster View</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="map-card">
+          <div id="participantMap" class="leaflet-box"></div>
+          <div class="map-footer-bar">
+            <div class="pulse-legend">
+              <span><i class="dot" style="background: #082B64; border: 2px solid #F5A623;"></i> Participant Location</span>
+              <span id="mapStatusNote">Loading data/participants.csv...</span>
+            </div>
+            <strong id="mapCountBadge">0 Companies Mapped</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 10: 2026 DELIVERED AND 2027 EXPECTED PROGRAM CALENDAR -->
+    <section class="slide" id="section-10">
+      <div class="container">
+        <div class="calendar-header-row">
+          <div class="section-header" style="margin-bottom: 0;">
+            <span class="section-tag">10 | Cohort Schedule and Outlook</span>
             <h2 id="calendarTitle">2026 Program Calendar</h2>
           </div>
 
@@ -300,7 +384,7 @@
           </div>
         </div>
 
-        <!-- 2026 DELIVERED SCHEDULE (FROM 2026 ICS) -->
+        <!-- 2026 DELIVERED SCHEDULE -->
         <div class="calendar-board" id="cal-2026">
           <div class="gantt-scroll">
             <div class="gantt-grid">
@@ -359,7 +443,7 @@
           </div>
         </div>
 
-        <!-- 2027 EXPECTED SCHEDULE (FROM 2027 CSV) -->
+        <!-- 2027 EXPECTED SCHEDULE -->
         <div class="calendar-board hidden" id="cal-2027">
           <div class="gantt-scroll">
             <div class="gantt-grid">
@@ -430,6 +514,79 @@
       </div>
     </section>
 
+    <!-- SECTION 11: TEAM SUPERLATIVES (GRAND FINALE COLLECTIBLE CARDS) -->
+    <section class="slide finale-slide" id="section-11">
+      <div class="container">
+        <div class="section-header" style="text-align: center; max-width: 720px; margin: 0 auto 2.5rem;">
+          <span class="section-tag" style="color: #F5A623;">11 | Team Wrapped</span>
+          <h2 style="color: #FFFFFF;">2026 Team Superlatives</h2>
+          <p class="finale-sub">Recognizing the people behind every founder milestone, pitch deck, and cohort graduation.</p>
+        </div>
+
+        <div class="grid-3">
+          <!-- Card 1: Jay Fulgencio -->
+          <article class="collectible-card">
+            <div class="card-foil-strip"></div>
+            <span class="role-pill">2026 Recruitment Legend</span>
+
+            <div class="avatar-ring">
+              <img src="assets/jay.jpg" alt="Jay Fulgencio" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="avatar-fallback">JF</div>
+            </div>
+
+            <div class="member-name">Jay Fulgencio</div>
+            <h3 class="archetype-title">The Founder Whisperer</h3>
+            <p class="card-bio">Mastered the art of convincing founders to join our programs and invest in their own growth.</p>
+
+            <div class="receipt-box">
+              <span class="receipt-label">2026 Receipt</span>
+              <div class="receipt-stat">[INSERT NUMBER] Founders Recruited</div>
+            </div>
+          </article>
+
+          <!-- Card 2: Sawm Soltani -->
+          <article class="collectible-card">
+            <div class="card-foil-strip"></div>
+            <span class="role-pill">2026 Operations MVP</span>
+
+            <div class="avatar-ring">
+              <img src="assets/sawm.jpg" alt="Sawm Soltani" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="avatar-fallback">SS</div>
+            </div>
+
+            <div class="member-name">Sawm Soltani</div>
+            <h3 class="archetype-title">The Cat Wrangler</h3>
+            <p class="card-bio">Keeps everyone in line while leading the entire grants process, IT, impact reporting, and FastPath pitch deck coaching.</p>
+
+            <div class="receipt-box">
+              <span class="receipt-label">2026 Receipt</span>
+              <div class="receipt-stat">[INSERT NUMBER] Grants and Pitch Decks Guided</div>
+            </div>
+          </article>
+
+          <!-- Card 3: Julie Sanchez -->
+          <article class="collectible-card">
+            <div class="card-foil-strip"></div>
+            <span class="role-pill">2026 Program Anchor</span>
+
+            <div class="avatar-ring">
+              <img src="assets/julie.jpg" alt="Julie Sanchez" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+              <div class="avatar-fallback">JS</div>
+            </div>
+
+            <div class="member-name">Julie Sanchez</div>
+            <h3 class="archetype-title">The Solo Powerhouse</h3>
+            <p class="card-bio">Coordinated County of San Diego CORE, BUILD, and Zebra Leadership solo with sharp insights and total reliability all year while welcoming a newborn.</p>
+
+            <div class="receipt-box">
+              <span class="receipt-label">2026 Receipt</span>
+              <div class="receipt-stat">[INSERT NUMBER] Cohorts Led Solo</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer class="footer">
@@ -437,6 +594,12 @@
       <p>2026 Year in Review &bull; Founders First Community Development Corporation and Center for Small Business Expansion</p>
     </div>
   </footer>
+
+  <!-- Chart.js, PapaParse, and Leaflet JS (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
   <script src="script.js"></script>
 </body>

@@ -699,3 +699,317 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
     margin-top: 1.5rem;
   }
 }
+
+/* =========================================
+   SECTION 8: ACTIVITY PULSE CHART CARD
+   ========================================= */
+.pulse-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid var(--gold);
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+}
+
+.pulse-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.pulse-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.15rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink-body);
+}
+
+.pulse-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pulse-legend .dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.milestone-callout {
+  background: #FFF9EC;
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  color: #082B64;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+}
+
+.chart-wrapper {
+  position: relative;
+  height: 310px;
+  width: 100%;
+}
+
+.milestone-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.m-pill {
+  background: var(--slate);
+  border: 1px solid var(--border);
+  color: #082B64;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.38rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.m-pill:hover, .m-pill.active {
+  background: #F5A623;
+  border-color: #F5A623;
+  color: #082B64;
+}
+
+/* =========================================
+   SECTION 9: NATIONAL PARTICIPANT MAP
+   ========================================= */
+.map-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.map-select {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: #082B64;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+
+.map-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 5px solid #082B64;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.leaflet-box {
+  width: 100%;
+  height: 410px;
+  z-index: 1;
+}
+
+.map-footer-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--white);
+  border-top: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.map-footer-bar strong {
+  font-family: 'Poppins', sans-serif;
+  color: #082B64;
+  font-weight: 800;
+}
+
+.ffcdc-pin {
+  background: #082B64;
+  border: 3px solid #F5A623;
+  border-radius: 50%;
+  box-shadow: 0 3px 8px rgba(8, 43, 100, 0.35);
+}
+
+.ffcdc-cluster {
+  background: rgba(8, 43, 100, 0.88);
+  border: 3px solid #F5A623;
+  color: #FFFFFF;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(8, 43, 100, 0.35);
+}
+
+/* =========================================
+   SECTION 11: TEAM SUPERLATIVES COLLECTIBLE CARDS
+   ========================================= */
+.finale-slide {
+  background: linear-gradient(135deg, #041845 0%, #082B64 60%, #0F2557 100%);
+  color: var(--white);
+  border-bottom: 4px solid #F5A623;
+}
+
+.finale-sub {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.84);
+  margin-top: 0.5rem;
+}
+
+.collectible-card {
+  background: var(--white);
+  color: var(--ink);
+  border-radius: 16px;
+  border: 2px solid #F5A623;
+  padding: 1.75rem 1.5rem 1.5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.25s ease;
+}
+
+.collectible-card:hover {
+  transform: translateY(-4px);
+}
+
+.card-foil-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: linear-gradient(90deg, #082B64, #F5A623, #00A896, #F5A623, #082B64);
+}
+
+.role-pill {
+  display: inline-block;
+  background: linear-gradient(135deg, #F5A623 0%, #EAAA01 100%);
+  color: #082B64;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  padding: 0.32rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 1.15rem;
+}
+
+.avatar-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  padding: 4px;
+  background: linear-gradient(135deg, #082B64, #F5A623);
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 18px rgba(8, 43, 100, 0.16);
+}
+
+.avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  background: var(--slate);
+}
+
+.avatar-fallback {
+  display: none;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #082B64;
+  color: #F5A623;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.85rem;
+  font-weight: 900;
+  align-items: center;
+  justify-content: center;
+}
+
+.member-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--ink-soft);
+  margin-bottom: 0.2rem;
+}
+
+.archetype-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #082B64;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+}
+
+.card-bio {
+  font-size: 0.92rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+  margin-bottom: 1.35rem;
+  flex-grow: 1;
+}
+
+.receipt-box {
+  width: 100%;
+  background: var(--slate);
+  border: 1px solid var(--border);
+  border-left: 4px solid #00A896;
+  border-radius: 10px;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+
+.receipt-label {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #00A896;
+  margin-bottom: 0.15rem;
+}
+
+.receipt-stat {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #082B64;
+}
