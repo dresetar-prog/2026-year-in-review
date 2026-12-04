@@ -355,9 +355,8 @@ document.addEventListener('DOMContentLoaded', () => {
       keyboard: false
     });
 
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    L.tileLayer('https://basemaps.cartocdn.com/rastertiles/light_all/{z}/{x}/{y}{r}.png?key=cb1_5l1r_1_27484fab9b753960e1ec02ce', {
       attribution: '&copy; OpenStreetMap &copy; CARTO',
-      subdomains: 'abcd',
       maxZoom: 18
     }).addTo(leafletMap);
 
@@ -491,3 +490,4 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+
