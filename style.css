@@ -1033,3 +1033,174 @@ h1, h2, h3, h4, .stat-number, .badge, .section-tag, .nav-btn, .toggle-btn {
   object-fit: cover;
   border-radius: 50%;
 }
+
+/* =========================================
+   ASYNCHRONOUS TEAL ACCENTS & DIRECTORY
+   ========================================= */
+.teal-top {
+  border-top: 5px solid #00A896;
+}
+
+.mini-row.teal-border {
+  border-left: 4px solid #00A896;
+}
+
+.calendar-note-bar {
+  background: #FFF9EC;
+  border-top: 1px solid var(--border);
+  padding: 0.75rem 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #082B64;
+}
+
+.dir-search {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.55rem 0.95rem;
+  min-width: 240px;
+}
+
+.dir-search:focus {
+  outline: none;
+  border-color: #082B64;
+}
+
+.directory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+  gap: 1.25rem;
+  max-height: 540px;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.dir-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid #082B64;
+  border-radius: 10px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dir-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dir-logo-box {
+  height: 40px;
+  max-width: 120px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--ink-soft);
+}
+
+.dir-logo-box img {
+  max-height: 30px;
+  max-width: 104px;
+  width: auto;
+  object-fit: contain;
+}
+
+.dir-prog-badge {
+  background: #F5A623;
+  color: #082B64;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+}
+
+.dir-company {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: #082B64;
+  line-height: 1.25;
+}
+
+.dir-founder {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink-body);
+}
+
+.dir-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  background: var(--slate);
+  padding: 0.65rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.78rem;
+}
+
+.dir-meta-item span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.dir-meta-item strong {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: #082B64;
+}
+
+.dir-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.dir-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 5px;
+  background: rgba(0, 168, 150, 0.12);
+  color: #007A6D;
+}
+
+.dir-tag.grant-tag {
+  background: rgba(8, 43, 100, 0.09);
+  color: #082B64;
+}
+
+.directory-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-weight: 600;
+}

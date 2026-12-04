@@ -360,21 +360,134 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPulseChart();
 
   /* ==========================================================================
-     C. SECTION 9: NATIONAL PARTICIPANT MAP (LEAFLET + PAPAPARSE + CARTO KEY)
+     C. SHARED PARTICIPANT CSV LOADER (POWERS SECTION 9 DIRECTORY & SECTION 10 MAP)
      ========================================================================== */
   let allParticipants = [];
   let mapDisplayMode = 'pins';
   let currentProgramFilter = 'ALL';
+  let dirProgramFilter = 'ALL';
+  let dirSearchQuery = '';
   let leafletMap = null;
   let markersLayer = null;
 
   const fallbackCsvData = [
-    { Company: 'Sample Founder Co 1', City: 'San Diego', State: 'CA', Program: 'FastPath' },
-    { Company: 'Sample Founder Co 2', City: 'Chicago', State: 'IL', Program: 'Zebra Leadership' },
-    { Company: 'Sample Founder Co 3', City: 'Dallas', State: 'TX', Program: 'Passport Community' },
-    { Company: 'Sample Founder Co 4', City: 'New York', State: 'NY', Program: 'CORE' },
-    { Company: 'Sample Founder Co 5', City: 'Atlanta', State: 'GA', Program: 'BUILD' }
+    {
+      Company: '[INSERT COMPANY 1]',
+      Full_Name: '[INSERT FULL NAME]',
+      Program: 'FastPath',
+      Start_Date: '[INSERT START DATE]',
+      Grant_Received: '[INSERT GRANT OR NONE]',
+      Events_Attended: 'FastPath Pitch',
+      City: 'San Diego',
+      State: 'CA',
+      Revenue: '[INSERT REVENUE]',
+      Logo_File: 'company-1.png'
+    },
+    {
+      Company: '[INSERT COMPANY 2]',
+      Full_Name: '[INSERT FULL NAME]',
+      Program: 'Zebra Leadership',
+      Start_Date: '[INSERT START DATE]',
+      Grant_Received: '[INSERT GRANT OR NONE]',
+      Events_Attended: 'CAE',
+      City: 'Chicago',
+      State: 'IL',
+      Revenue: '[INSERT REVENUE]',
+      Logo_File: 'company-2.png'
+    },
+    {
+      Company: '[INSERT COMPANY 3]',
+      Full_Name: '[INSERT FULL NAME]',
+      Program: 'MYBOSS',
+      Start_Date: '[INSERT START DATE]',
+      Grant_Received: '[INSERT GRANT OR NONE]',
+      Events_Attended: 'RISE',
+      City: 'Dallas',
+      State: 'TX',
+      Revenue: '[INSERT REVENUE]',
+      Logo_File: 'company-3.png'
+    },
+    {
+      Company: '[INSERT COMPANY 4]',
+      Full_Name: '[INSERT FULL NAME]',
+      Program: 'Passport Community',
+      Start_Date: '[INSERT START DATE]',
+      Grant_Received: '[INSERT GRANT OR NONE]',
+      Events_Attended: '[INSERT EVENTS]',
+      City: 'New York',
+      State: 'NY',
+      Revenue: '[INSERT REVENUE]',
+      Logo_File: 'company-4.png'
+    },
+    {
+      Company: '[INSERT COMPANY 5]',
+      Full_Name: '[INSERT FULL NAME]',
+      Program: 'CORE',
+      Start_Date: '[INSERT START DATE]',
+      Grant_Received: '[INSERT GRANT OR NONE]',
+      Events_Attended: '[INSERT EVENTS]',
+      City: 'San Diego',
+      State: 'CA',
+      Revenue: '[INSERT REVENUE]',
+      Logo_File: 'company-5.png'
+    }
   ];
+
+  function renderDirectory() {
+    const grid = document.getElementById('directoryGrid');
+    const note = document.getElementById('directoryCountNote');
+    if (!grid) return;
+
+    const filtered = allParticipants.filter(row => {
+      const progMatch = dirProgramFilter === 'ALL' || (row.Program || '').trim().toLowerCase() === dirProgramFilter.toLowerCase();
+      if (!progMatch) return false;
+      if (!dirSearchQuery) return true;
+      const hay = `${row.Company || ''} ${row.Full_Name || ''} ${row.Program || ''} ${row.Events_Attended || ''} ${row.Grant_Received || ''} ${row.City || ''} ${row.State || ''}`.toLowerCase();
+      return hay.includes(dirSearchQuery);
+    });
+
+    grid.innerHTML = filtered.map(row => {
+      const logoFile = (row.Logo_File || '').trim();
+      const logoSrc = logoFile ? (logoFile.startsWith('http') ? logoFile : `assets/logos/${logoFile}`) : '';
+      const logoHtml = logoSrc
+        ? `<img src="${logoSrc}" alt="${row.Company || 'Company'} Logo" onerror="this.style.display='none'; this.parentElement.textContent='LOGO SLOT';" />`
+        : `LOGO SLOT`;
+
+      const grantVal = (row.Grant_Received || '').trim();
+      const eventsVal = (row.Events_Attended || '').trim();
+
+      return `
+        <article class="dir-card">
+          <div class="dir-card-top">
+            <div class="dir-logo-box">${logoHtml}</div>
+            <span class="dir-prog-badge">${row.Program || '[INSERT PROGRAM]'}</span>
+          </div>
+          <div>
+            <div class="dir-company">${row.Company || '[INSERT COMPANY]'}</div>
+            <div class="dir-founder">${row.Full_Name || '[INSERT FULL NAME]'} &bull; ${row.City || '[City]'}, ${row.State || '[ST]'}</div>
+          </div>
+          <div class="dir-meta-grid">
+            <div class="dir-meta-item">
+              <span>Start Date</span>
+              <strong>${row.Start_Date || '[INSERT DATE]'}</strong>
+            </div>
+            <div class="dir-meta-item">
+              <span>Annual Revenue</span>
+              <strong>${row.Revenue || '[INSERT REVENUE]'}</strong>
+            </div>
+          </div>
+          <div class="dir-tags">
+            ${grantVal ? `<span class="dir-tag grant-tag">Grant: ${grantVal}</span>` : ''}
+            ${eventsVal ? `<span class="dir-tag">Events: ${eventsVal}</span>` : ''}
+          </div>
+        </article>
+      `;
+    }).join('');
+
+    if (note) {
+      note.textContent = `Showing ${filtered.length} of ${allParticipants.length} companies from data/participants.csv`;
+    }
+  }
 
   function resolveCoordinates(row) {
     if (row.Latitude && row.Longitude && !isNaN(parseFloat(row.Latitude)) && !isNaN(parseFloat(row.Longitude))) {
@@ -451,9 +564,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const marker = L.marker(coords, { icon: pinIcon });
       marker.bindPopup(`
-        <div style="font-family: 'Montserrat', sans-serif; min-width: 160px;">
+        <div style="font-family: 'Montserrat', sans-serif; min-width: 185px;">
           <strong style="font-family: 'Poppins', sans-serif; color: #082B64; font-size: 13px; display: block;">${row.Company || 'Founder Company'}</strong>
-          <span style="color: #4A5872; font-size: 12px;">${row.City || ''}, ${row.State || ''}</span><br/>
+          <span style="color: #10182F; font-size: 12px; font-weight: 600;">${row.Full_Name || ''}</span><br/>
+          <span style="color: #4A5872; font-size: 11.5px;">${row.City || ''}, ${row.State || ''}</span><br/>
           <span style="display: inline-block; margin-top: 5px; background: #F5A623; color: #082B64; font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 10.5px; padding: 2px 8px; border-radius: 999px;">${row.Program || 'Program'}</span>
         </div>
       `);
@@ -469,6 +583,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (typeof Papa === 'undefined') {
       allParticipants = fallbackCsvData;
       statusNote.textContent = 'Showing sample locations';
+      renderDirectory();
       renderMapMarkers();
       return;
     }
@@ -485,13 +600,31 @@ document.addEventListener('DOMContentLoaded', () => {
           allParticipants = fallbackCsvData;
           statusNote.textContent = 'Showing sample locations';
         }
+        renderDirectory();
         renderMapMarkers();
       },
       error: () => {
         allParticipants = fallbackCsvData;
         statusNote.textContent = 'Showing built-in sample preview (upload to GitHub Pages to read CSV)';
+        renderDirectory();
         renderMapMarkers();
       }
+    });
+  }
+
+  const dirSearchEl = document.getElementById('directorySearch');
+  if (dirSearchEl) {
+    dirSearchEl.addEventListener('input', (e) => {
+      dirSearchQuery = e.target.value.toLowerCase().trim();
+      renderDirectory();
+    });
+  }
+
+  const dirProgramEl = document.getElementById('directoryProgramFilter');
+  if (dirProgramEl) {
+    dirProgramEl.addEventListener('change', (e) => {
+      dirProgramFilter = e.target.value;
+      renderDirectory();
     });
   }
 
@@ -515,7 +648,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMap();
 
   /* ==========================================================================
-     D. SECTION 10: 2026 DELIVERED VS 2027 EXPECTED CALENDAR TOGGLE
+     D. SECTION 11: 2026 DELIVERED VS 2027 EXPECTED CALENDAR TOGGLE
      ========================================================================== */
   const toggleBtns = document.querySelectorAll('.toggle-btn[data-year]');
   const cal2026 = document.getElementById('cal-2026');

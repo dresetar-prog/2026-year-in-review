@@ -1,6 +1,6 @@
-﻿Company,City,State,Program
-Sample Founder Co 1,San Diego,CA,FastPath
-Sample Founder Co 2,Chicago,IL,Zebra Leadership
-Sample Founder Co 3,Dallas,TX,Passport Community
-Sample Founder Co 4,New York,NY,CORE
-Sample Founder Co 5,Atlanta,GA,BUILD
+﻿Company,Full_Name,Program,Start_Date,Grant_Received,Events_Attended,City,State,Revenue,Logo_File
+[INSERT COMPANY 1],[INSERT FULL NAME],FastPath,[INSERT START DATE],[INSERT GRANT OR NONE],[INSERT EVENTS: e.g. FastPath Pitch],San Diego,CA,[INSERT REVENUE],company-1.png
+[INSERT COMPANY 2],[INSERT FULL NAME],Zebra Leadership,[INSERT START DATE],[INSERT GRANT OR NONE],[INSERT EVENTS: e.g. CAE],Chicago,IL,[INSERT REVENUE],company-2.png
+[INSERT COMPANY 3],[INSERT FULL NAME],MYBOSS,[INSERT START DATE],[INSERT GRANT OR NONE],[INSERT EVENTS: e.g. RISE],Dallas,TX,[INSERT REVENUE],company-3.png
+[INSERT COMPANY 4],[INSERT FULL NAME],Passport Community,[INSERT START DATE],[INSERT GRANT OR NONE],[INSERT EVENTS],New York,NY,[INSERT REVENUE],company-4.png
+[INSERT COMPANY 5],[INSERT FULL NAME],CORE,[INSERT START DATE],[INSERT GRANT OR NONE],[INSERT EVENTS],San Diego,CA,[INSERT REVENUE],company-5.png
